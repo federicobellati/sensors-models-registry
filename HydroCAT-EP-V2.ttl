@@ -1,0 +1,259 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix schema: <http://schema.org/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sensmodreg:HydroCAT-EP-V2.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-11-19T14:29:02+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0009-0000-9657-919X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-19T14:29:02+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent,
+                prov:Organization,
+                foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+    dcterms:rights "The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-chl a sosa:Sensor ;
+    rdfs:label "WC_ChlPigs"@en ;
+    dcterms:identifier "hydrocat-ep-v2-chl" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+    rdfs:comment "Includes all variants of chlorophyll expressed in terms of per unit volume, per unit area of any body of fresh or salt water, or as a relative colour index (e.g. PCI). Does not include data expressed per unit mass of SPM."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+            schema:value 3 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+            schema:value 0.007 ] ;
+    sosa:isSubSystemOf sensmodreg:HydroCAT-EP-V2 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CPWC/> .
+
+sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-cond a sosa:Sensor ;
+    rdfs:label "WC_Cond"@en ;
+    dcterms:identifier "hydrocat-ep-v2-cond" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/USCM/> ;
+    rdfs:comment "Parameters quantifying the flow of electrical current through or the electrical resistance of a body of water at any point between the bed and the atmosphere."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/MSCM/> ;
+            schema:value 3 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/MSCM/> ;
+            schema:value 0.1 ] ;
+    sosa:isSubSystemOf sensmodreg:HydroCAT-EP-V2 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CNDC/> .
+
+sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-doxy a sosa:Sensor ;
+    rdfs:label "DOXY"@en ;
+    dcterms:identifier "hydrocat-ep-v2-doxy" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UMGL/> ;
+    rdfs:comment "All dissolved oxygen parameters (including saturation and utilisation) for the water column."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UMGL/> ;
+            schema:value 0.07245 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+            schema:value 2 ] ;
+    sosa:isSubSystemOf sensmodreg:HydroCAT-EP-V2 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/DOXY/> .
+
+sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-ph a sosa:Sensor ;
+    rdfs:label "pH of the water column"@en ;
+    dcterms:identifier "hydrocat-ep-v2-ph" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+    rdfs:comment "Parameters quantifying the hydrogen ion concentration in water bodies."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+            schema:value 0.01 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+            schema:value 0.1 ] ;
+    sosa:isSubSystemOf sensmodreg:HydroCAT-EP-V2 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/ALKY/> .
+
+sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-press a sosa:Sensor ;
+    rdfs:label "Pres_Z"@en ;
+    dcterms:identifier "hydrocat-ep-v2-press" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPDB/> ;
+    rdfs:comment "All vertical spatial parameters including depth, height and pressure when used as an independent variable."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+            schema:value 0.002 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+            schema:value 0.1 ] ;
+    sosa:isSubSystemOf sensmodreg:HydroCAT-EP-V2 ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/P01/current/PRESPR01/> .
+
+sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-temp a sosa:Sensor ;
+    rdfs:label "WC_Temp"@en ;
+    dcterms:identifier "hydrocat-ep-v2-temp" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+    rdfs:comment "Temperature parameters in any body of water at any point between the bed and the atmosphere excluding the top few microns sampled by radiometers known as the skin."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+            schema:value 0.002 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+            schema:value 0.0001 ] ;
+    sosa:isSubSystemOf sensmodreg:HydroCAT-EP-V2 ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/P02/current/TEMP/> .
+
+sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-turb a sosa:Sensor ;
+    rdfs:label "TURBIDITY"@en ;
+    dcterms:identifier "hydrocat-ep-v2-turb" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/USTU/> ;
+    rdfs:comment "Turbidity (NTU) of seawater"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/USTU/> ;
+            schema:value 0.06 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+            schema:value 1 ] ;
+    sosa:isSubSystemOf sensmodreg:HydroCAT-EP-V2 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/R03/current/TURBIDITY/> .
+
+sensmodreg:HydroCAT-EP-V2 a schema:ProductModel,
+        prov:Entity,
+        sosa:System ;
+    dcterms:identifier "f88c8796-0a6a-41c6-b137-433e80ba0719" ;
+    dcterms:references <https://www.seabird.com/moored/hydrocat-ep-v2/family?productCategoryId=62331495701> ;
+    dcterms:title "HydroCAT-EP V2"@und ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "ipCode" ;
+            schema:value "IP65" ],
+        [ a schema:PropertyValue ;
+            schema:name "dataType" ;
+            schema:value "instantaneous" ],
+        [ a schema:PropertyValue ;
+            schema:maxValue 45 ;
+            schema:minValue -5 ;
+            schema:name "operatingTemperature" ;
+            schema:unitCode "degC" ],
+        [ a schema:PropertyValue ;
+            schema:name "outputDataFormat" ;
+            schema:value "ascii" ],
+        [ a schema:PropertyValue ;
+            schema:name "length" ;
+            schema:unitCode "cm" ;
+            schema:value 72.1 ],
+        [ a schema:PropertyValue ;
+            schema:name "safety_norm" ;
+            schema:value "CEI EN 61439-1, CEI EN 61439-2, CEI EN 61326-1, CEI EN 55011, EN301 489-1 V.1.8.1, EN 301 489-3 V.1.4.1, CEI 64/8, CEI 0-21." ],
+        [ a schema:PropertyValue ;
+            schema:name "diameter" ;
+            schema:unitCode "cm" ;
+            schema:value 2.9 ],
+        [ a schema:PropertyValue ;
+            schema:name "standards" ;
+            schema:value "CEI EN" ],
+        [ a schema:PropertyValue ;
+            schema:name "temporaryStorage" ;
+            schema:value true ],
+        [ a schema:PropertyValue ;
+            schema:name "deviceType" ;
+            schema:value "physical" ],
+        [ a schema:PropertyValue ;
+            schema:name "inputPowerRange" ;
+            schema:propertyID <https://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+            schema:value "9-24 VDC" ],
+        [ a schema:PropertyValue ;
+            schema:name "electricalCurrentType" ;
+            schema:value "DC" ] ;
+    schema:category <https://gcmd.earthdata.nasa.gov/kms/concept/01cc0beb-7c9a-40ed-ad86-0661b41aee53?format=rdf> ;
+    schema:image <https://www.seabird.com/asset-get.class.image.jsa?code=1058827&type=P&size=L> ;
+    schema:manufacturer "Sea-Bird Scientific" ;
+    schema:material "metal and plastic"@en ;
+    schema:model "HydroCAT-EP V2" ;
+    schema:mpn "hydrocat-ep-v2" ;
+    schema:url <https://www.seabird.com/moored/hydrocat-ep-v2/family?productCategoryId=62331495701> ;
+    schema:weight [ a schema:QuantitativeValue ;
+            schema:unitCode "kg" ;
+            schema:value 4 ] ;
+    schema:width [ a schema:QuantitativeValue ;
+            schema:unitCode "cm" ;
+            schema:value 5.48 ] ;
+    rdfs:comment "SeaBird HydroCAT-EP-V2 multiprobe"@en ;
+    sosa:hasSubSystem sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-chl,
+        sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-cond,
+        sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-doxy,
+        sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-ph,
+        sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-press,
+        sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-temp,
+        sensmodreg:HydroCAT-EP-V2-hydrocat-ep-v2-turb .
+

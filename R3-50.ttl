@@ -1,0 +1,156 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix schema: <http://schema.org/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sensmodreg:R3-50.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-11-19T14:28:20+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0009-0000-9657-919X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-19T14:28:20+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent,
+                prov:Organization,
+                foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+    dcterms:rights "The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:R3-50-u_axis_velocity_sensor a sosa:Sensor ;
+    rdfs:label "x_wind"@en ;
+    dcterms:identifier "u_axis_velocity_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "x indicates a vector component along the grid x-axis, positive with increasing x. Wind is defined as a two-dimensional (horizontal) air velocity vector, with no vertical component. (Vertical motion in the atmosphere has the standard name upward_air_velocity.)"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.01 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+            schema:value 1 ] ;
+    sosa:isSubSystemOf sensmodreg:R3-50 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/P07/current/CFSN0042/> .
+
+sensmodreg:R3-50-v_axis_velocity_sensor a sosa:Sensor ;
+    rdfs:label "y_wind"@en ;
+    dcterms:identifier "v_axis_velocity_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "y indicates a vector component along the grid y-axis, positive with increasing y. Wind is defined as a two-dimensional (horizontal) air velocity vector, with no vertical component. (Vertical motion in the atmosphere has the standard name upward_air_velocity.)"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.01 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+            schema:value 1 ] ;
+    sosa:isSubSystemOf sensmodreg:R3-50 ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/P07/current/CFSN0043/> .
+
+sensmodreg:R3-50-w_axis_velocity_sensor a sosa:Sensor ;
+    rdfs:label "Upward air velocity"@en ;
+    dcterms:identifier "w_axis_velocity_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "A velocity is a vector quantity. Upward indicates a vector component which is positive when directed upward (negative downward). Upward air velocity is the vertical component of the 3D air velocity vector. The standard name downward_air_velocity may be used for a vector component with the opposite sign convention."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+            schema:value 1 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.01 ] ;
+    sosa:isSubSystemOf sensmodreg:R3-50 ;
+    sosa:observes <https://vocab.nerc.ac.uk/standard_name/upward_air_velocity/> .
+
+sensmodreg:R3-50 a schema:ProductModel,
+        prov:Entity,
+        sosa:System ;
+    dcterms:identifier "97d64f4f-3b2e-4d93-837e-45b44c57393e" ;
+    dcterms:references <https://gillinstruments.com/1210-0012-r3-50-iss-3-datasheet/> ;
+    dcterms:title "R3-50"@und ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "dataType" ;
+            schema:value "instantaneous" ],
+        [ a schema:PropertyValue ;
+            schema:name "deviceType" ;
+            schema:value "physical" ],
+        [ a schema:PropertyValue ;
+            schema:name "outputDataFormat" ;
+            schema:value "csv" ],
+        [ a schema:PropertyValue ;
+            schema:name "safety_norm" ;
+            schema:value "BS EN 50081-1: 1992 (Emissions), BS EN 50082-1: 1997 (Immunity)" ],
+        [ a schema:PropertyValue ;
+            schema:name "diameter" ;
+            schema:unitCode "cm" ;
+            schema:value 24.0 ],
+        [ a schema:PropertyValue ;
+            schema:name "ipCode" ;
+            schema:value "IP65" ],
+        [ a schema:PropertyValue ;
+            schema:maxValue 60 ;
+            schema:minValue -40 ;
+            schema:name "operatingTemperature" ;
+            schema:unitCode "degC" ],
+        [ a schema:PropertyValue ;
+            schema:name "inputPowerRange" ;
+            schema:propertyID <https://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+            schema:value "9-30 VDC" ],
+        [ a schema:PropertyValue ;
+            schema:name "temporaryStorage" ;
+            schema:value true ],
+        [ a schema:PropertyValue ;
+            schema:name "electricalCurrentType" ;
+            schema:value "DC" ] ;
+    schema:category <https://gcmd.earthdata.nasa.gov/kms/concept/a980b482-34be-4b56-adc9-c3a3fbffefca?format=rdf> ;
+    schema:height [ a schema:QuantitativeValue ;
+            schema:unitCode "cm" ;
+            schema:value 75.0 ] ;
+    schema:image <https://gillinstruments.com/wp-content/uploads/2021/08/HS-50-1.webp> ;
+    schema:manufacturer "Gill Instruments Limited" ;
+    schema:material "aluminium/carbon fibre construction"@en ;
+    schema:model "R3-50" ;
+    schema:mpn "R3-50" ;
+    schema:url <https://gillinstruments.com/compare-3-axis-anemometers/research-3axis/#researchdatasheet> ;
+    schema:weight [ a schema:QuantitativeValue ;
+            schema:unitCode "kg" ;
+            schema:value 1.0 ] ;
+    rdfs:comment "3-axis ultrasonic anemometer with 50Hz output rate"@en ;
+    sosa:hasSubSystem sensmodreg:R3-50-u_axis_velocity_sensor,
+        sensmodreg:R3-50-v_axis_velocity_sensor,
+        sensmodreg:R3-50-w_axis_velocity_sensor .
+

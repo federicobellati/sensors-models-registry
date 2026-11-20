@@ -1,0 +1,224 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix schema: <http://schema.org/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sensmodreg:MeteoWind-IoT-Pro.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-11-19T14:19:41+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0009-0000-9657-919X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-19T14:19:41+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent,
+                prov:Organization,
+                foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+    dcterms:rights "The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:MeteoWind-IoT-Pro-Wdir_Avg10_sensor a sosa:Sensor ;
+    rdfs:label "Wind direction"@en ;
+    dcterms:identifier "Wdir_Avg10_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+    rdfs:comment "The direction of the air (absolute) in the atmosphere (from direction)."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 1 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 2 ] ;
+    sosa:isSubSystemOf sensmodreg:MeteoWind-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_WDIR/> .
+
+sensmodreg:MeteoWind-IoT-Pro-Wdir_Gust10_sensor a sosa:Sensor ;
+    rdfs:label "Wind direction"@en ;
+    dcterms:identifier "Wdir_Gust10_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+    rdfs:comment "The direction of the air (absolute) in the atmosphere (from direction)."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 1 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 2 ] ;
+    sosa:isSubSystemOf sensmodreg:MeteoWind-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_WDIR/> .
+
+sensmodreg:MeteoWind-IoT-Pro-Wdir_Max10_sensor a sosa:Sensor ;
+    rdfs:label "Wind direction"@en ;
+    dcterms:identifier "Wdir_Max10_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+    rdfs:comment "The direction of the air (absolute) in the atmosphere (from direction)."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 2 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 1 ] ;
+    sosa:isSubSystemOf sensmodreg:MeteoWind-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_WDIR/> .
+
+sensmodreg:MeteoWind-IoT-Pro-Wdir_Min10_sensor a sosa:Sensor ;
+    rdfs:label "Wind direction"@en ;
+    dcterms:identifier "Wdir_Min10_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+    rdfs:comment "The direction of the air (absolute) in the atmosphere (from direction)."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 1 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UABB/> ;
+            schema:value 2 ] ;
+    sosa:isSubSystemOf sensmodreg:MeteoWind-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_WDIR/> .
+
+sensmodreg:MeteoWind-IoT-Pro-Wind_Avg10_sensor a sosa:Sensor ;
+    rdfs:label "Wind speed"@en ;
+    dcterms:identifier "Wind_Avg10_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "The speed of the air (absolute) in the atmosphere."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.1 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.2 ] ;
+    sosa:isSubSystemOf sensmodreg:MeteoWind-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_WSPD/> .
+
+sensmodreg:MeteoWind-IoT-Pro-Wind_Max10_sensor a sosa:Sensor ;
+    rdfs:label "Wind speed"@en ;
+    dcterms:identifier "Wind_Max10_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "The speed of the air (absolute) in the atmosphere."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.2 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.1 ] ;
+    sosa:isSubSystemOf sensmodreg:MeteoWind-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_WSPD/> .
+
+sensmodreg:MeteoWind-IoT-Pro-Wind_Min10_sensor a sosa:Sensor ;
+    rdfs:label "Wind speed"@en ;
+    dcterms:identifier "Wind_Min10_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "The speed of the air (absolute) in the atmosphere."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.1 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.2 ] ;
+    sosa:isSubSystemOf sensmodreg:MeteoWind-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_WSPD/> .
+
+sensmodreg:MeteoWind-IoT-Pro a schema:ProductModel,
+        prov:Entity,
+        sosa:System ;
+    dcterms:identifier "ac3adf7e-5829-4b2e-af0c-1673d95bff2a" ;
+    dcterms:references <https://www.baranidesign.com/s/MeteoWind-IoT-Pro-DataSheet.pdf> ;
+    dcterms:title "MeteoWind IoT Pro"@und ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "dataType" ;
+            schema:value "instantaneous" ],
+        [ a schema:PropertyValue ;
+            schema:name "outputDataFormat" ;
+            schema:value "json" ],
+        [ a schema:PropertyValue ;
+            schema:name "temporaryStorage" ;
+            schema:value true ],
+        [ a schema:PropertyValue ;
+            schema:name "deviceType" ;
+            schema:value "physical" ] ;
+    schema:category <https://gcmd.earthdata.nasa.gov/kms/concept/1b41692e-c7fe-4567-bed9-b938a7400462?format=rdf> ;
+    schema:image <https://images.squarespace-cdn.com/content/v1/597dc443914e6bed5fd30dcc/1568035191300-9OIFIMBNMMGW49VYUHRK/IMG_8182.JPG?format=750w> ;
+    schema:manufacturer "BARANI DESIGN Technologies s.r.o." ;
+    schema:material "metal/plastic fibre construction"@en ;
+    schema:model "MeteoWind IoT Pro" ;
+    schema:mpn "Meteo Wind" ;
+    schema:url <https://www.baranidesign.com/meteowind-iot-pro> ;
+    rdfs:comment "Automatic compact wireless WMO accuracy wind sensor (anemometer)"@en ;
+    sosa:hasSubSystem sensmodreg:MeteoWind-IoT-Pro-Wdir_Avg10_sensor,
+        sensmodreg:MeteoWind-IoT-Pro-Wdir_Gust10_sensor,
+        sensmodreg:MeteoWind-IoT-Pro-Wdir_Max10_sensor,
+        sensmodreg:MeteoWind-IoT-Pro-Wdir_Min10_sensor,
+        sensmodreg:MeteoWind-IoT-Pro-Wind_Avg10_sensor,
+        sensmodreg:MeteoWind-IoT-Pro-Wind_Max10_sensor,
+        sensmodreg:MeteoWind-IoT-Pro-Wind_Min10_sensor .
+

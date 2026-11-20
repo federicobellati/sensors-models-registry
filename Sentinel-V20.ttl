@@ -1,0 +1,202 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix schema: <http://schema.org/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sensmodreg:Sentinel-V20.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-11-19T14:29:03+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0009-0000-9657-919X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-19T14:29:03+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent,
+                prov:Organization,
+                foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+    dcterms:rights "The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:Sentinel-V20-backscatter a sosa:Sensor ;
+    rdfs:label "mean_backscatter"@en ;
+    dcterms:identifier "backscatter" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+    rdfs:comment "Signal return amplitude from the water body by in-situ acoustic current meter"@en ;
+    sosa:isSubSystemOf sensmodreg:Sentinel-V20 ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/P02/current/ASAM/> .
+
+sensmodreg:Sentinel-V20-east_velocity a sosa:Sensor ;
+    rdfs:label "Current_Velocity_East"@en ;
+    dcterms:identifier "east_velocity" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "Eastward velocity of water current in the water body (Speed of Eulerian current flow towards due east)"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.001 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.003 ] ;
+    sosa:isSubSystemOf sensmodreg:Sentinel-V20 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/P01/current/LCEWZZ01/> .
+
+sensmodreg:Sentinel-V20-north_velocity a sosa:Sensor ;
+    rdfs:label "Current_Velocity_North"@en ;
+    dcterms:identifier "north_velocity" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "Northward velocity of water current in the water body (Speed of Eulerian current flow towards true north)"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.001 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.003 ] ;
+    sosa:isSubSystemOf sensmodreg:Sentinel-V20 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/P01/current/LCNSZZ01/> .
+
+sensmodreg:Sentinel-V20-pressure a sosa:Sensor ;
+    rdfs:label "sea_water_pressure"@en ;
+    dcterms:identifier "pressure" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UDBA/> ;
+    rdfs:comment "Pressure exerted by the water body"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UDBA/> ;
+            schema:value 0.03 ] ;
+    sosa:isSubSystemOf sensmodreg:Sentinel-V20 ;
+    sosa:observes <https://vocab.nerc.ac.uk/standard_name/sea_water_pressure/> .
+
+sensmodreg:Sentinel-V20-temperature a sosa:Sensor ;
+    rdfs:label "sea_water_temperature"@en ;
+    dcterms:identifier "temperature" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+    rdfs:comment "Temperature of the water column"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+            schema:value 0.4 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+            schema:value 0.1 ] ;
+    sosa:isSubSystemOf sensmodreg:Sentinel-V20 ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/P02/current/TEMP/> .
+
+sensmodreg:Sentinel-V20-vertical_velocity a sosa:Sensor ;
+    rdfs:label "Current_Velocity_UpWard"@en ;
+    dcterms:identifier "vertical_velocity" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+    rdfs:comment "A velocity is a vector quantity. 'Upward' indicates a vector component which is positive when directed upward (negative downward)."@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.001 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+            schema:value 0.003 ] ;
+    sosa:isSubSystemOf sensmodreg:Sentinel-V20 ;
+    sosa:observes <http://vocab.nerc.ac.uk/standard_name/upward_sea_water_velocity/> .
+
+sensmodreg:Sentinel-V20 a schema:ProductModel,
+        prov:Entity,
+        sosa:System ;
+    dcterms:identifier "a3a26a85-e6f4-4bd8-b67e-aae09934bcca" ;
+    dcterms:references <https://www.teledynemarine.com/en-us/products/SiteAssets/RD%20Instruments/Sentinel_V_combined.pdf> ;
+    dcterms:title "Sentinel V20"@und ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "inputPowerRange" ;
+            schema:propertyID <https://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+            schema:value "12-20 VDC" ],
+        [ a schema:PropertyValue ;
+            schema:name "deviceType" ;
+            schema:value "physical" ],
+        [ a schema:PropertyValue ;
+            schema:name "diameter" ;
+            schema:unitCode "cm" ;
+            schema:value 17.8 ],
+        [ a schema:PropertyValue ;
+            schema:name "temporaryStorage" ;
+            schema:value true ],
+        [ a schema:PropertyValue ;
+            schema:name "dataType" ;
+            schema:value "instantaneous" ],
+        [ a schema:PropertyValue ;
+            schema:name "electricalCurrentType" ;
+            schema:value "DC" ],
+        [ a schema:PropertyValue ;
+            schema:maxValue 45 ;
+            schema:minValue -5 ;
+            schema:name "operatingTemperature" ;
+            schema:unitCode "degC" ],
+        [ a schema:PropertyValue ;
+            schema:name "length" ;
+            schema:unitCode "cm" ;
+            schema:value 17.3 ] ;
+    schema:category <https://gcmd.earthdata.nasa.gov/kms/concept/ca8de50f-b795-42b7-9301-8baffe2de0f3> ;
+    schema:image <https://www.teledynemarine.com/en-us/products/PublishingImages/RDI/732x732/RDI%20workhorse%20II%20Sentinel%20top1.jpg> ;
+    schema:manufacturer "Teledyne Marine Technologies Incorporated" ;
+    schema:material "Plastic body with metal-shell connector"@en ;
+    schema:model "Sentinel V20" ;
+    schema:mpn "S20-50P4WR-16G-200-50000" ;
+    schema:url <https://www.teledynemarine.com//brands/rdi/workhorse-sentinel-adcp> ;
+    schema:weight [ a schema:QuantitativeValue ;
+            schema:unitCode "kg" ;
+            schema:value 4.0 ] ;
+    rdfs:comment "Bottom-mounted Acoustic Doppler Current Profiler (ADCP) for current profile measurements"@en ;
+    sosa:hasSubSystem sensmodreg:Sentinel-V20-backscatter,
+        sensmodreg:Sentinel-V20-east_velocity,
+        sensmodreg:Sentinel-V20-north_velocity,
+        sensmodreg:Sentinel-V20-pressure,
+        sensmodreg:Sentinel-V20-temperature,
+        sensmodreg:Sentinel-V20-vertical_velocity .
+

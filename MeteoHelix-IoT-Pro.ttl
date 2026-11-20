@@ -1,0 +1,128 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix schema: <http://schema.org/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sensmodreg:MeteoHelix-IoT-Pro.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-11-19T14:19:41+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0009-0000-9657-919X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-19T14:19:41+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent,
+                prov:Organization,
+                foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+    dcterms:rights "The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:MeteoHelix-IoT-Pro-air_pressure_sensor a sosa:Sensor ;
+    rdfs:label "Air_Press"@en ;
+    dcterms:identifier "air_pressure_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/HPAX/> ;
+    rdfs:comment "Measurements of air pressure as the dependent variable"@en ;
+    sosa:isSubSystemOf sensmodreg:MeteoHelix-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/P02/current/CAPH/> .
+
+sensmodreg:MeteoHelix-IoT-Pro-dew_point_temperature_sensor a sosa:Sensor ;
+    rdfs:label "Dew point_temperature"@en ;
+    dcterms:identifier "dew_point_temperature_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+    rdfs:comment "Dew point temperature is the temperature at which a parcel of air reaches saturation upon being cooled at constant pressure and specific humidity"@en ;
+    sosa:isSubSystemOf sensmodreg:MeteoHelix-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/standard_name/dew_point_temperature/> .
+
+sensmodreg:MeteoHelix-IoT-Pro-rainfall_sensor a sosa:Sensor ;
+    rdfs:label "Rainfall"@en ;
+    dcterms:identifier "rainfall_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/> ;
+    rdfs:comment "The rate or amount of precipitation deposited from the atmosphere."@en ;
+    sosa:isSubSystemOf sensmodreg:MeteoHelix-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/collection/A05/current/EV_RAIN/> .
+
+sensmodreg:MeteoHelix-IoT-Pro-relative_humidity_sensor a sosa:Sensor ;
+    rdfs:label "Relative_humidity"@en ;
+    dcterms:identifier "relative_humidity_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+    rdfs:comment "relative humidity"@en ;
+    sosa:isSubSystemOf sensmodreg:MeteoHelix-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/standard_name/relative_humidity/> .
+
+sensmodreg:MeteoHelix-IoT-Pro-solar_irradiance_sensor a sosa:Sensor ;
+    rdfs:label "Solar_irradiance"@en ;
+    dcterms:identifier "solar_irradiance_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UFAA/> ;
+    rdfs:comment "The quantity of radiation from the sun integrated over the whole electromagnetic spectrum"@en ;
+    sosa:isSubSystemOf sensmodreg:MeteoHelix-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/standard_name/solar_irradiance/> .
+
+sensmodreg:MeteoHelix-IoT-Pro-temp_sensor a sosa:Sensor ;
+    rdfs:label "Air_temperature"@en ;
+    dcterms:identifier "temp_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+    rdfs:comment "Air temperature is the bulk temperature of the air, not the surface (skin) temperature."@en ;
+    sosa:isSubSystemOf sensmodreg:MeteoHelix-IoT-Pro ;
+    sosa:observes <https://vocab.nerc.ac.uk/standard_name/air_temperature/> .
+
+sensmodreg:MeteoHelix-IoT-Pro a schema:ProductModel,
+        prov:Entity,
+        sosa:System ;
+    dcterms:identifier "3a3ecd06-ed49-4d5c-84a1-6355a66da780" ;
+    dcterms:references <https://www.baranidesign.com/s/MeteoHelix-IoT-Pro-DataSheet.pdf> ;
+    dcterms:title "MeteoHelix IoT Pro"@und ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "dataType" ;
+            schema:value "instantaneous" ],
+        [ a schema:PropertyValue ;
+            schema:name "temporaryStorage" ;
+            schema:value true ],
+        [ a schema:PropertyValue ;
+            schema:name "deviceType" ;
+            schema:value "physical" ],
+        [ a schema:PropertyValue ;
+            schema:name "outputDataFormat" ;
+            schema:value "json" ] ;
+    schema:category <https://gcmd.earthdata.nasa.gov/kms/concept/bb5a51d9-0ded-40ed-9bfd-7cb0e788f1a5?format=rdf> ;
+    schema:image <https://images.squarespace-cdn.com/content/v1/597dc443914e6bed5fd30dcc/1530646634030-EEQZ1DHIIPDQ0E4GGDSQ/Smart+city+MeteoHelix+IoT+Pro+weather+station+overlooking+a+city+skyline?format=2500w> ;
+    schema:manufacturer "BARANI DESIGN Technologies s.r.o." ;
+    schema:material "aluminium/plastic fibre construction"@en ;
+    schema:model "MeteoHelix IoT Pro" ;
+    schema:mpn "Meteo Helix Pro" ;
+    schema:url <https://www.baranidesign.com/meteohelix-pro-weather-station> ;
+    rdfs:comment "Automatic all-in-one micro-weather station MeteoHelix Pro"@en ;
+    sosa:hasSubSystem sensmodreg:MeteoHelix-IoT-Pro-air_pressure_sensor,
+        sensmodreg:MeteoHelix-IoT-Pro-dew_point_temperature_sensor,
+        sensmodreg:MeteoHelix-IoT-Pro-rainfall_sensor,
+        sensmodreg:MeteoHelix-IoT-Pro-relative_humidity_sensor,
+        sensmodreg:MeteoHelix-IoT-Pro-solar_irradiance_sensor,
+        sensmodreg:MeteoHelix-IoT-Pro-temp_sensor .
+

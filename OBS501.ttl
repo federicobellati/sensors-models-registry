@@ -1,0 +1,120 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix schema: <http://schema.org/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+sensmodreg:OBS501.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-11-19T14:19:43+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0009-0000-9657-919X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-11-19T14:19:43+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent,
+                prov:Organization,
+                foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name "Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche" ] ;
+    dcterms:rights "The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:OBS501-temperature_sensor a sosa:Sensor ;
+    rdfs:label "seawater_temperature"@en ;
+    dcterms:identifier "temperature_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+    rdfs:comment "Temperature of the water column"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Accuracy"@en ;
+            schema:name "accuracy" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+            schema:value 0.3 ],
+        [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+            schema:value 0.1 ] ;
+    sosa:isSubSystemOf sensmodreg:OBS501 ;
+    sosa:observes <https://vocab.nerc.ac.uk/standard_name/sea_water_temperature/> .
+
+sensmodreg:OBS501-turbidity_sensor a sosa:Sensor ;
+    rdfs:label "seawater_turbidity"@en ;
+    dcterms:identifier "turbidity_sensor" ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "observationType" ;
+            schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement> ] ;
+    schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/USTU/> ;
+    rdfs:comment "Turbidity (NTU) of seawater"@en ;
+    sosa:hasProperty [ a schema:PropertyValue,
+                sosa:Property ;
+            rdfs:label "Resolution"@en ;
+            schema:name "resolution" ;
+            schema:unitCode <https://vocab.nerc.ac.uk/collection/P06/current/USTU/> ;
+            schema:value 0.01 ] ;
+    sosa:isSubSystemOf sensmodreg:OBS501 ;
+    sosa:observes <http://vocab.nerc.ac.uk/collection/R03/current/TURBIDITY/> .
+
+sensmodreg:OBS501 a schema:ProductModel,
+        prov:Entity,
+        sosa:System ;
+    dcterms:identifier "135edba6-eac7-48ff-98b1-73bfab1ea075" ;
+    dcterms:references <https://s.campbellsci.com/documents/us/manuals/obs501.pdf> ;
+    dcterms:title "OBS501"@und ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "dataType" ;
+            schema:value "instantaneous" ],
+        [ a schema:PropertyValue ;
+            schema:name "deviceType" ;
+            schema:value "physical" ],
+        [ a schema:PropertyValue ;
+            schema:name "electricalCurrentType" ;
+            schema:value "DC" ],
+        [ a schema:PropertyValue ;
+            schema:name "temporaryStorage" ;
+            schema:value true ],
+        [ a schema:PropertyValue ;
+            schema:name "length" ;
+            schema:unitCode "cm" ;
+            schema:value 27.0 ],
+        [ a schema:PropertyValue ;
+            schema:maxValue 40 ;
+            schema:minValue 0 ;
+            schema:name "operatingTemperature" ;
+            schema:unitCode "degC" ],
+        [ a schema:PropertyValue ;
+            schema:name "outputDataFormat" ;
+            schema:value "xml" ],
+        [ a schema:PropertyValue ;
+            schema:name "inputPowerRange" ;
+            schema:propertyID <https://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+            schema:value "9.6 to 18" ],
+        [ a schema:PropertyValue ;
+            schema:name "diameter" ;
+            schema:unitCode "cm" ;
+            schema:value 4.8 ] ;
+    schema:category <https://gcmd.earthdata.nasa.gov/kms/concept/b2e9c2ee-8112-43a8-911c-6cbb8f5215bb?format=rdf> ;
+    schema:image <https://campbellsci-res.cloudinary.com/image/upload/c_limit,f_auto,w_700,h_700/11036.png> ;
+    schema:manufacturer "Campbell Scientific, Inc." ;
+    schema:material "plastic"@en ;
+    schema:model "OBS501" ;
+    schema:url <https://www.campbellsci.com/obs501> ;
+    schema:weight [ a schema:QuantitativeValue ;
+            schema:unitCode "kg" ;
+            schema:value 0.59 ] ;
+    rdfs:comment "Smart Turbidity Meter with Antifouling Features"@en ;
+    sosa:hasSubSystem sensmodreg:OBS501-temperature_sensor,
+        sensmodreg:OBS501-turbidity_sensor .
+
