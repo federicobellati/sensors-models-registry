@@ -98,7 +98,7 @@ sensmodreg:MeteoHelix-IoT-Pro a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "3a3ecd06-ed49-4d5c-84a1-6355a66da780" ;
     dcterms:references <https://www.baranidesign.com/s/MeteoHelix-IoT-Pro-DataSheet.pdf> ;
-    dcterms:title "MeteoHelix IoT Pro"@und ;
+    dcterms:title "MeteoHelix IoT Pro" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "dataType" ;
             schema:value "instantaneous" ],

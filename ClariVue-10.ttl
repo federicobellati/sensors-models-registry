@@ -72,7 +72,7 @@ sensmodreg:ClariVue-10 a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "f7025967-d42a-44fd-bb6a-6672b6e2e42b" ;
     dcterms:references <https://s.campbellsci.com/documents/us/manuals/clarivue10.pdf> ;
-    dcterms:title "ClariVue 10"@und ;
+    dcterms:title "ClariVue 10" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "deviceType" ;
             schema:value "physical" ],

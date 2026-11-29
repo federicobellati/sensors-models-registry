@@ -112,7 +112,7 @@ sensmodreg:WISPstation a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "20737c75-7ae1-4a8f-a0df-6a3a37a388c4" ;
     dcterms:references <https://www.waterinsight.nl/info/wispstation-fixed-position-autonomous-water-quality-spectrometer> ;
-    dcterms:title "WISPstation"@und ;
+    dcterms:title "WISPstation" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "dataType" ;
             schema:value "instantaneous" ],

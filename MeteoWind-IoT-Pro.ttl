@@ -193,7 +193,7 @@ sensmodreg:MeteoWind-IoT-Pro a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "ac3adf7e-5829-4b2e-af0c-1673d95bff2a" ;
     dcterms:references <https://www.baranidesign.com/s/MeteoWind-IoT-Pro-DataSheet.pdf> ;
-    dcterms:title "MeteoWind IoT Pro"@und ;
+    dcterms:title "MeteoWind IoT Pro" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "dataType" ;
             schema:value "instantaneous" ],

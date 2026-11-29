@@ -72,7 +72,7 @@ sensmodreg:OBS501 a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "135edba6-eac7-48ff-98b1-73bfab1ea075" ;
     dcterms:references <https://s.campbellsci.com/documents/us/manuals/obs501.pdf> ;
-    dcterms:title "OBS501"@und ;
+    dcterms:title "OBS501" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "dataType" ;
             schema:value "instantaneous" ],

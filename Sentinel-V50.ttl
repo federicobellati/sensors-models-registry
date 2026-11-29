@@ -152,7 +152,7 @@ sensmodreg:Sentinel-V50 a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "f0646440-f5fc-49b9-817c-179eea1d1d15" ;
     dcterms:references <https://www.teledynemarine.com/en-us/products/SiteAssets/RD%20Instruments/Sentinel_V_combined.pdf> ;
-    dcterms:title "Sentinel V50"@und ;
+    dcterms:title "Sentinel V50" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "deviceType" ;
             schema:value "physical" ],

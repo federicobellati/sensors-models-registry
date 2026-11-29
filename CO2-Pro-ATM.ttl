@@ -78,7 +78,7 @@ sensmodreg:CO2-Pro-ATM a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "b251f515-b676-4e70-93cd-f4b09a3a9e6c" ;
     dcterms:references <https://pro-oceanus.com/images/pdf/PSIInstrumentSheets2021CO2ProAtmo.pdf> ;
-    dcterms:title "CO2-Pro ATM"@und ;
+    dcterms:title "CO2-Pro ATM" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:maxValue 30 ;
             schema:minValue 0 ;

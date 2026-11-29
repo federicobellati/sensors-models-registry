@@ -239,7 +239,7 @@ sensmodreg:Manta-F35 a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "68dea40c-acc5-4fbf-a056-8507c34ef664" ;
     dcterms:references <https://www.solinst.com/instruments/solinst-eureka/water-quality-sondes/manta-plus-multi-parameter-probes/manta-f35-multiparameter-water-quality-probes/> ;
-    dcterms:title "Manta F35"@und ;
+    dcterms:title "Manta F35" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "dataType" ;
             schema:value "various" ],

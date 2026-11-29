@@ -101,7 +101,7 @@ sensmodreg:R3-50 a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "97d64f4f-3b2e-4d93-837e-45b44c57393e" ;
     dcterms:references <https://gillinstruments.com/1210-0012-r3-50-iss-3-datasheet/> ;
-    dcterms:title "R3-50"@und ;
+    dcterms:title "R3-50" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "dataType" ;
             schema:value "instantaneous" ],

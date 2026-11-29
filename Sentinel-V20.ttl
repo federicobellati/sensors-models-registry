@@ -152,7 +152,7 @@ sensmodreg:Sentinel-V20 a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "a3a26a85-e6f4-4bd8-b67e-aae09934bcca" ;
     dcterms:references <https://www.teledynemarine.com/en-us/products/SiteAssets/RD%20Instruments/Sentinel_V_combined.pdf> ;
-    dcterms:title "Sentinel V20"@und ;
+    dcterms:title "Sentinel V20" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "inputPowerRange" ;
             schema:propertyID <https://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;

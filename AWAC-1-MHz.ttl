@@ -330,7 +330,7 @@ sensmodreg:AWAC-1-MHz a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "9eaf3c4c-338d-4b8b-abba-570a97dd6fd0" ;
     dcterms:references <https://www.nortekgroup.com/products/awac-1-mhz/pdf> ;
-    dcterms:title "AWAC 1 MHz"@und ;
+    dcterms:title "AWAC 1 MHz" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "temporaryStorage" ;
             schema:value true ],

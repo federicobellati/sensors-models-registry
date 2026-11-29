@@ -124,7 +124,7 @@ sensmodreg:SBE37-SMP-ODO a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "88236d2b-4c46-42ff-acd3-d4dfcbf140b9" ;
     dcterms:references <https://www.seabird.com/asset-get.download.jsa?id=66339519259> ;
-    dcterms:title "SBE37-SMP-ODO"@und ;
+    dcterms:title "SBE37-SMP-ODO" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "length" ;
             schema:unitCode "cm" ;

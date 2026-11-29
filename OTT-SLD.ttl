@@ -111,7 +111,7 @@ sensmodreg:OTT-SLD a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "88866556-a1c3-4043-b00a-dc9a920fc913" ;
     dcterms:references <https://www.ott.com/download/leaflet-side-looking-doppler-ott-sld-1/> ;
-    dcterms:title "OTT SLD"@und ;
+    dcterms:title "OTT SLD" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:maxValue 35 ;
             schema:minValue -5 ;

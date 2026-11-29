@@ -31,7 +31,7 @@ sensmodreg:Floodcam a schema:ProductModel,
         prov:Entity,
         sosa:System ;
     dcterms:identifier "dba0cac1-4147-42d9-bf9b-2cb2d1ba1424" ;
-    dcterms:title "Floodcam"@und ;
+    dcterms:title "Floodcam" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "outputDataFormat" ;
             schema:value "json" ],

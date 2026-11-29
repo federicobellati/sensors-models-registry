@@ -193,7 +193,7 @@ sensmodreg:HydroCAT-EP-V2 a schema:ProductModel,
         sosa:System ;
     dcterms:identifier "f88c8796-0a6a-41c6-b137-433e80ba0719" ;
     dcterms:references <https://www.seabird.com/moored/hydrocat-ep-v2/family?productCategoryId=62331495701> ;
-    dcterms:title "HydroCAT-EP V2"@und ;
+    dcterms:title "HydroCAT-EP V2" ;
     schema:additionalProperty [ a schema:PropertyValue ;
             schema:name "ipCode" ;
             schema:value "IP65" ],
