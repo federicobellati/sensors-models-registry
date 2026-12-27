@@ -1,0 +1,184 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:Brizo-X.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:33:57+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:33:57+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:Brizo-X
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "300d015c-b592-43a6-88b9-a43238f7d21d" ;
+       dcterms:title """Brizo-X""" ;
+       rdfs:comment """The Brizo-X Directional Wave Height Sensor utilizes Global Navigation Satellite System (GNSS) to measure wave statistics. Since the Brizo-X does not use a compass or accelerometer, no calibration is required. The sensor is housed in a fully Weather and Waterproof Enclosure for the most rugged environments. The sensor runs autonomously and can output over RS-232 or send messages over one of the embedded telemetry options available."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/xeos-technologies-inc> ;
+       schema:model """Brizo-X""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000981/> ;
+       sosa:hasSubSystem sensmodreg:Brizo-X-Wave_height_MAX , sensmodreg:Brizo-X-Wave_height_Hm0 , sensmodreg:Brizo-X-Mean_direction ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Acetyl, Stainless Stee"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "178"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "54"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "1.1"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "inputPowerRange" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+         schema:minValue 0.75 ;
+         schema:maxValue 1.3 ;
+         schema:unitCode <http://qudt.org/vocab/unit/W>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 9 ;
+         schema:maxValue 27 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage_type" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0010/> ;
+         schema:value """microSD"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> ;
+         schema:value "4000" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MegaBYTE>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232, RS-485"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -40 ;
+         schema:maxValue 60 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/Brizo-X.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/Brizo-X.png> .
+
+sensmodreg:Brizo-X-Wave_height_MAX
+       a sosa:Sensor ;
+       dcterms:identifier "5472ce6a-51c4-4c31-b3b4-d628575f285a" ;
+       rdfs:label """Wave height (MAX)"""@en ;
+       sosa:observes <https://vocab.nerc.ac.uk/collection/P07/current/CFSN0385/> ;
+       sosa:isSubSystemOf sensmodreg:Brizo-X ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] .
+
+sensmodreg:Brizo-X-Wave_height_Hm0
+       a sosa:Sensor ;
+       dcterms:identifier "76b670bd-f84e-494e-bf00-b3cdc60111fc" ;
+       rdfs:label """Wave height (Hm0)"""@en ;
+       sosa:observes <https://vocab.nerc.ac.uk/collection/P01/current/HMZEZZ01/> ;
+       sosa:isSubSystemOf sensmodreg:Brizo-X ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] .
+
+sensmodreg:Brizo-X-Mean_direction
+       a sosa:Sensor ;
+       dcterms:identifier "8ceab802-7049-49c2-a37c-e841420fae51" ;
+       rdfs:label """Mean direction"""@en ;
+       sosa:observes <https://vocab.nerc.ac.uk/collection/P01/current/GMWDZZ01/> ;
+       sosa:isSubSystemOf sensmodreg:Brizo-X ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] .
+

@@ -1,0 +1,203 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:WindSonic_M.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:37:12+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:37:12+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:WindSonic_M
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "e93ab30c-96c8-4208-8832-ad760fabb03b" ;
+       dcterms:title """GILL WindSonic M""" ;
+       rdfs:comment """Gill WindSonic M utilises Gill’s proven ultrasonic technology to provide wind speed and direction data."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/gill-instruments> ;
+       schema:model """WindSonic M""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000661/> ;
+       sosa:hasSubSystem sensmodreg:WindSonic_M-Wind_speed , sensmodreg:WindSonic_M-Wind_direction ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Al Alloy 6061 T6"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "163"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.9"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:minValue 5.5 ;
+         schema:maxValue 44 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 5 ;
+         schema:maxValue 30 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "outputDataFormat" ;
+         schema:value "ascii"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232 / RS-422 / RS-485"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 142 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -35 ;
+         schema:maxValue 70 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/WindSonic_M.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/WindSonic_M.jpg> .
+
+sensmodreg:WindSonic_M-Wind_speed
+       a sosa:Sensor ;
+       dcterms:identifier "7db80347-ea3c-4764-908a-4a296da45973" ;
+       rdfs:label """Wind speed"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:WindSonic_M ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 60 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 0.25 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:WindSonic_M-Wind_direction
+       a sosa:Sensor ;
+       dcterms:identifier "805f7b68-57b5-4a91-ace3-e2724ddd9f35" ;
+       rdfs:label """Wind direction"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:WindSonic_M ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 360 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 0.25 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+

@@ -1,0 +1,537 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:YSI_6600_V2.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:35:09+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:35:09+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:YSI_6600_V2
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "fa58d8c2-9419-43b7-897f-cb06e2b1b6a4" ;
+       dcterms:title """Ysi 6600 V2""" ;
+       rdfs:comment """The YSI 6600 V2 data sonde is the most comprehensive water quality monitoring equipment available with simultaneous measurement of conductivity (salinity), temperature, depth or level, pH/ORP ..."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sontek-ysi> ;
+       schema:model """YSI 6600 V2""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000722/> ;
+       sosa:hasSubSystem sensmodreg:YSI_6600_V2-ROX_Optical_Dissolved_Oxygen_-_Saturation , sensmodreg:YSI_6600_V2-ROX_Optical_Dissolved_Oxygen_-_mg_L , sensmodreg:YSI_6600_V2-Conductivity , sensmodreg:YSI_6600_V2-Salinity , sensmodreg:YSI_6600_V2-Temperature , sensmodreg:YSI_6600_V2-pH , sensmodreg:YSI_6600_V2-ORP , sensmodreg:YSI_6600_V2-Turbidity , sensmodreg:YSI_6600_V2-Rhodamine , sensmodreg:YSI_6600_V2-Blue-Green_Algae_Phycocyanin , sensmodreg:YSI_6600_V2-Blue-Green_Algae_Phycoerythrin , sensmodreg:YSI_6600_V2-Chlorophyll ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "89"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "3.18"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:value 12 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232 / SDI-12"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 498 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 200 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/YSI_6600_V2.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/YSI_6600_V2.jpg> .
+
+sensmodreg:YSI_6600_V2-ROX_Optical_Dissolved_Oxygen_-_Saturation
+       a sosa:Sensor ;
+       dcterms:identifier "70441da5-f84e-464c-826a-c4f7419bc813" ;
+       rdfs:label """ROX (Optical Dissolved Oxygen) - % Saturation"""@en ;
+       rdfs:comment """The ROX sensor uses lifetime luminescence detection technology to offer the most reliable oxygen sensor with the lowest possible maintenance effort. The sensor is insensitive to hydrogen sulfide interference and does not require regular membrane changes."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/DOXY/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] .
+
+sensmodreg:YSI_6600_V2-ROX_Optical_Dissolved_Oxygen_-_mg_L
+       a sosa:Sensor ;
+       dcterms:identifier "46e800a3-270d-4340-aba0-94bf9d84722c" ;
+       rdfs:label """ROX (Optical Dissolved Oxygen) - mg/L"""@en ;
+       rdfs:comment """The ROX sensor uses lifetime luminescence detection technology to offer the most reliable oxygen sensor with the lowest possible maintenance effort. The sensor is insensitive to hydrogen sulfide interference and does not require regular membrane changes."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/DOXY/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Conductivity
+       a sosa:Sensor ;
+       dcterms:identifier "865bfcd7-dcad-4273-a8ce-6fb566f2473e" ;
+       rdfs:label """Conductivity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CNDC/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/MSCM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/MSCM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/MSCM/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Salinity
+       a sosa:Sensor ;
+       dcterms:identifier "c5ce4e97-9532-4e0e-bb08-07ed49eb0ab7" ;
+       rdfs:label """Salinity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PSAL/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 70 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPT/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Temperature
+       a sosa:Sensor ;
+       dcterms:identifier "17214f24-1534-4e83-95fa-3be5ba759df2" ;
+       rdfs:label """Temperature"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/TEMP/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.15 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -5 ;
+         schema:maxValue 50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] .
+
+sensmodreg:YSI_6600_V2-pH
+       a sosa:Sensor ;
+       dcterms:identifier "dc4d5ec2-a054-48a3-b35f-035e398932d5" ;
+       rdfs:label """pH"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/ALKY/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 14 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/>
+       ] .
+
+sensmodreg:YSI_6600_V2-ORP
+       a sosa:Sensor ;
+       dcterms:identifier "9d6d47c2-8e01-4db6-b91b-9cf49efbda16" ;
+       rdfs:label """ORP"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/WBRX/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 20 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -999 ;
+         schema:maxValue 999 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Turbidity
+       a sosa:Sensor ;
+       dcterms:identifier "157ff203-4707-4fb3-adfa-7743c631ad6f" ;
+       rdfs:label """Turbidity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/OPBS/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 1000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Rhodamine
+       a sosa:Sensor ;
+       dcterms:identifier "90170fa7-36da-4940-8dcb-3a9d992ab5a0" ;
+       rdfs:label """Rhodamine"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/WCTR/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 200 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Blue-Green_Algae_Phycocyanin
+       a sosa:Sensor ;
+       dcterms:identifier "11f01020-1d80-4518-9ee9-f5e25591178f" ;
+       rdfs:label """Blue-Green Algae (Phycocyanin)"""@en ;
+       rdfs:comment """YSI’s fluorescence-based blue-green algae sensors will allow you to monitor blue-green algae populations where their presence is a concern. Whether providing an early warning to an algal bloom, tracking taste and odor-causing species in drinking water supplies, or conducting ecosystem research, YSI BGA sensors will provide sensitive and reliable in situ data."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PHYC/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 280000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 220 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Blue-Green_Algae_Phycoerythrin
+       a sosa:Sensor ;
+       dcterms:identifier "9d5f59f5-91b5-48ef-b9d2-98e4d32d87cd" ;
+       rdfs:label """Blue-Green Algae (Phycoerythrin)"""@en ;
+       rdfs:comment """YSI’s fluorescence-based blue-green algae sensors will allow you to monitor blue-green algae populations where their presence is a concern. Whether providing an early warning to an algal bloom, tracking taste and odor-causing species in drinking water supplies, or conducting ecosystem research, YSI BGA sensors will provide sensitive and reliable in situ data."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PHYC/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 200000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 450 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCML/>
+       ] .
+
+sensmodreg:YSI_6600_V2-Chlorophyll
+       a sosa:Sensor ;
+       dcterms:identifier "6bd16a5b-51c9-4c52-91bd-b8d219752a5b" ;
+       rdfs:label """Chlorophyll"""@en ;
+       rdfs:comment """YSI’s fluorescence-based blue-green algae sensors will allow you to monitor blue-green algae populations where their presence is a concern. Whether providing an early warning to an algal bloom, tracking taste and odor-causing species in drinking water supplies, or conducting ecosystem research, YSI BGA sensors will provide sensitive and reliable in situ data."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CPWC/> ;
+       sosa:isSubSystemOf sensmodreg:YSI_6600_V2 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 400 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] .
+

@@ -1,0 +1,132 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:WISP-3.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:34:31+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:34:31+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:WISP-3
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "5081320d-8bba-49a3-87c7-53b5dd1cb3db" ;
+       dcterms:title """WISP-3""" ;
+       rdfs:comment """The WISP-3 is an easy to operate hand-held instrument to scan surface water quality"""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/water-insight> ;
+       schema:model """WISP-3""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000007/> ;
+       sosa:hasSubSystem sensmodreg:WISP-3-ld_radiance , sensmodreg:WISP-3-lu_radiance , sensmodreg:WISP-3-ed_irradiance ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "180"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "240"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 250 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/WISP-3.png> .
+
+sensmodreg:WISP-3-ld_radiance
+       a sosa:Sensor ;
+       dcterms:identifier "da0782ef-6032-4f72-8d99-06732de1dbdf" ;
+       rdfs:label """ld.radiance"""@en ;
+       rdfs:comment """The radiance sensor that looking sky upward at an angle of 40 degrees from the vertical (Lsky)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRA/> ;
+       sosa:isSubSystemOf sensmodreg:WISP-3 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 4.9000000000000004 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:WISP-3-lu_radiance
+       a sosa:Sensor ;
+       dcterms:identifier "d57d9805-2e07-4c7b-b871-368e0c45084b" ;
+       rdfs:label """lu.radiance"""@en ;
+       rdfs:comment """The radiance sensor that looks downward to the water surface at an angle of 40 degrees from the vertical (Lup)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRW/> ;
+       sosa:isSubSystemOf sensmodreg:WISP-3 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 4.9000000000000004 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:WISP-3-ed_irradiance
+       a sosa:Sensor ;
+       dcterms:identifier "e1dd64cf-392e-4032-8866-241688866764" ;
+       rdfs:label """ed.irradiance"""@en ;
+       rdfs:comment """The irradiance channels"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRA/> ;
+       sosa:isSubSystemOf sensmodreg:WISP-3 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 4.9000000000000004 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+

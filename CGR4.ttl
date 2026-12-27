@@ -1,0 +1,108 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:CGR4.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:38:48+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:38:48+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:CGR4
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "b9f40124-2b71-4c67-979c-eb3534b7518a" ;
+       dcterms:title """Pyrogeometers CGR4""" ;
+       rdfs:comment """CGR pyrgeometers have been developed for use in all environments, from the Antarctic to deserts. They are installed around the world for meteorology, hydrology, climate research, and agriculture; wherever accurate measurements of the radiation energy balance are required. Kipp &amp; Zonen pyrgeometers are designed for a long operating life with simple maintenance.  A pyrgeometer provides a voltage that is proportional to &#13;
+the radiation exchange between the instrument and the sky &#13;
+(or ground) in its field of view. The detector signal output &#13;
+can be positive or negative. CGR 4 is the best pyrgeometer currently available and is the &#13;
+choice for scientific use and in top level solar radiation &#13;
+monitoring networks such as the Baseline Surface Radiation &#13;
+Network (BSRN) of the World Meteorological Organisation.  It &#13;
+is the partner for CMP 11, CMP 21 and CMP 22 pyranometers. CGR 4 has a specially designed silicon meniscus dome that &#13;
+provides a 180 ° field of view and has a hard-carbon coating &#13;
+on the outside to smooth the spectral response and provide &#13;
+extra surface protection. The detector is compensated for &#13;
+changes in sensitivity due to temperature variations."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/kipp-and-zonen> ;
+       schema:model """CGR4""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000874/> ;
+       sosa:hasSubSystem sensmodreg:CGR4-Pyrogeometers_CGR4_sensor ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "76.5"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.6"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 150 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -40 ;
+         schema:maxValue 80 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/CGR4.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/CGR4.jpg> .
+
+sensmodreg:CGR4-Pyrogeometers_CGR4_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "07268511-63fd-4108-a96b-2957c64d0395" ;
+       rdfs:label """Pyrogeometers CGR4 sensor"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/LWRD/> ;
+       sosa:isSubSystemOf sensmodreg:CGR4 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMIC/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 4.4 ;
+         schema:maxValue 50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMIC/>
+       ] .
+

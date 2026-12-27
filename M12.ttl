@@ -1,0 +1,140 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:M12.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:37:59+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:37:59+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:M12
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "c571db47-e1ef-4b6d-a8e8-c091f037b472" ;
+       dcterms:title """M12D-Night""" ;
+       rdfs:comment """The M12D-Night has two integrated image sensors and two lenses. Depending on the illumination level, the camera automatically selects the color image sensor with daylight lens or the more light-sensitive B/W image sensor with IR lens to record the images. The resolution of max. 2048 x 1536 pixels (color sensor) is about 31 times as high as the CIF images from an analog camera. In 3 MEGA (2048x1536), MEGA (1280x960), VGA (640 x 480) and CIF (320 x 240) mode, the camera provides up to 8x zoom while creating minimal network load (MxPEG: approx. 1 Mbps, CIF 25 fps). Bidirectional audio, video motion detection and a passive IR sensor are also integrated. The Ethernet, ISDN and RS232 interfaces of the camera comply with current IT standards, including GSM/GPRS/UMTS (3G). Digital zoom, panning, video motion detection, event-controlled frame rates and freely selectable image sections reduce the storage requirements of the M12 to a minimum. The integrated camera software features include alarm management with pre- and post-alarm images, FTP, e-mail, external ring buffer storage on Windows, Linux and Mac OS X computers as well as playback and MultiView functions for up to 40 cameras in the browser. Since the camera does not require additional heating (operating temp. –30 to +60°C, –20 to +140°F), power can be supplied via the network."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/mobotix> ;
+       schema:model """M12""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000676/> ;
+       sosa:hasSubSystem sensmodreg:M12-M12D-Night_sensor ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "240"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "175"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.85"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "inputPowerRange" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+         schema:minValue 3 ;
+         schema:maxValue 3 ;
+         schema:unitCode <http://qudt.org/vocab/unit/W>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 6 ;
+         schema:maxValue 12 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage_type" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0010/> ;
+         schema:value """SD card"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> ;
+         schema:value "8000" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MegaBYTE>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 130 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -30 ;
+         schema:maxValue 60 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/M12.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/M12.jpg> .
+
+sensmodreg:M12-M12D-Night_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "227b46d3-a498-4288-92e5-f38e9b2681ba" ;
+       rdfs:label """M12D-Night sensor"""@en ;
+       sosa:isSubSystemOf sensmodreg:M12 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/PIXY/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value """2048x1536"""
+       ] .
+

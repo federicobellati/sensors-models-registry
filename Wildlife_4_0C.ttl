@@ -1,0 +1,152 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:Wildlife_4_0C.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:39:24+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:39:24+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:Wildlife_4_0C
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "ab699cc5-9b12-4f03-8de3-2b0f8c9459fa" ;
+       dcterms:title """Camera traps model 4.0C""" ;
+       rdfs:comment """Custom LIFEPLAN camera trap (scouting camera) with a 5 Mega Pixel colour CMOS image sensor (2560x1920 effective pixels), day/night mode with infrared illumination (27 LED top + 30 LED bottom, IR range 20 m) and automatic IR-cut filter removal at night. Lens F=3.0, FOV 52°; PIR trigger angle 60°, PIR distance 20 m (65 ft), trigger time 0.3 s, trigger interval configurable between 3 s and 24 h. Picture sizes 8/12/24 MP (JPEG), multi-shot 1-5 pictures per trigger; video FHD (1920x1080), HD (1280x720) or WVGA (848x480) in MOV format, programmable length 5-59 s; photo+video mode, time lapse and SD card cycle option. 2" TFT LCD screen (RGB, 262k colours). Powered by 6 to 12 AA batteries (9 V / 12 V) or external 12 V DC; stand-by current 0.135 mA, stand-by time 5-8 months. Interfaces: USB, SD card, DC port. Mounting: strap (back), tripod (bottom and back), Python cable (back). Storage temperature -30 to 70 °C. Certifications: CE / FCC / RoHS."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/wildlife-monitoring-solutions> ;
+       schema:model """Wildlife 4.0C""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000676/> ;
+       sosa:hasSubSystem sensmodreg:Wildlife_4_0C-CMOS_image_sensor ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Waterproof IP66"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "117"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "78"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.448"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:value 12 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage_type" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0010/> ;
+         schema:value """SD card"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> ;
+         schema:value "32000" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MegaBYTE>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """USB"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 148 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -25 ;
+         schema:maxValue 60 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingHumidity" ;
+         schema:minValue 5 ;
+         schema:maxValue 90 ;
+         schema:unitCode <http://qudt.org/vocab/unit/PERCENT>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/Wildlife_4_0C.pdf> .
+
+sensmodreg:Wildlife_4_0C-CMOS_image_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "298c3753-7a35-4c95-b123-8699120f78bd" ;
+       rdfs:label """CMOS image sensor"""@en ;
+       sosa:isSubSystemOf sensmodreg:Wildlife_4_0C ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/PIXY/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 4915200 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/PIXY/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 3 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+

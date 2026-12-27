@@ -1,0 +1,60 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:SM5BAT.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:39:32+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:39:32+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:SM5BAT
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "14631f6e-6fa6-4e18-833e-8b8890a8d1c8" ;
+       dcterms:title """Song Meter SM5BAT""" ;
+       rdfs:comment """Passive acoustic recorder that captures bats and birds at the same time, with four independent recording channels (two ultrasonic and two acoustic). Power options include solar, lithium-ion and alkaline batteries."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/wildlife-acoustics-inc> ;
+       schema:model """SM5BAT""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000645/> ;
+       sosa:hasSubSystem sensmodreg:SM5BAT-SM5BAT_recording_channels ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/SM5BAT.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/SM5BAT.jpg> .
+
+sensmodreg:SM5BAT-SM5BAT_recording_channels
+       a sosa:Sensor ;
+       dcterms:identifier "e9d7b009-65df-40fa-9af5-2d84e691ae15" ;
+       rdfs:label """SM5BAT recording channels"""@en ;
+       sosa:isSubSystemOf sensmodreg:SM5BAT ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UTHZ/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+

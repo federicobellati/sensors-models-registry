@@ -1,0 +1,260 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:ECO_Triplet-wB.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:36:14+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:36:14+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:ECO_Triplet-wB
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "9ddc6a26-787a-4f2b-89c8-d42cb8ad5d4a" ;
+       dcterms:title """ECO Triplet-wB""" ;
+       rdfs:comment """The ECO Triplet-w features a design that builds off the bio-wiper and faceplate available on the current ECO line. A copper faceplate covers all but the optics, and a central pivot three-armed copper and neoprene wiper clears the optics prior to sampling. The wiper and shaft assembly is oil filled, reducing the need for returning the instrument for shaft seal replacement. The ECO Triplet-w is configured for: 1) Biogeochemical measurements of chlorophyll and FDOM fluorescence and red backscattering; 2) Remote Sensing and Particle Dynamics Measurements—blue, green, and red backscattering. ECO Triplet wB—Ships with wiper and internal batteries&#13;
+for long term autonomous operation."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sea-bird-electronics-inc> ;
+       schema:model """ECO Triplet-wB""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000534/> ;
+       sosa:hasSubSystem sensmodreg:ECO_Triplet-wB-Scattering_wavelengths , sensmodreg:ECO_Triplet-wB-Chlorophyll , sensmodreg:ECO_Triplet-wB-CDOM , sensmodreg:ECO_Triplet-wB-Uranine , sensmodreg:ECO_Triplet-wB-Rhodamine , sensmodreg:ECO_Triplet-wB-Phycocyanin , sensmodreg:ECO_Triplet-wB-Phycoerythrin ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Acetal co-polymer"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "81"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "2.1"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:minValue 60 ;
+         schema:maxValue 200 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 333 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 1000 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/ECO_Triplet-wB.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/ECO_Triplet-wB.jpg> .
+
+sensmodreg:ECO_Triplet-wB-Scattering_wavelengths
+       a sosa:Sensor ;
+       dcterms:identifier "12512ce5-1462-445b-94a4-e7240ec1fc11" ;
+       rdfs:label """Scattering wavelengths"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/OPBS/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_Triplet-wB ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/PMSR/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+
+sensmodreg:ECO_Triplet-wB-Chlorophyll
+       a sosa:Sensor ;
+       dcterms:identifier "be5bbeee-e7ae-4c28-908f-3f0153a47b39" ;
+       rdfs:label """Chlorophyll"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CPWC/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_Triplet-wB ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 2.5000000000000001E-2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] .
+
+sensmodreg:ECO_Triplet-wB-CDOM
+       a sosa:Sensor ;
+       dcterms:identifier "936b9b46-327d-48ba-a8cf-40328d8dd093" ;
+       rdfs:label """CDOM"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/FVLT/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_Triplet-wB ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 375 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.28000000000000003 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:ECO_Triplet-wB-Uranine
+       a sosa:Sensor ;
+       dcterms:identifier "eab7024b-ad7b-4ac3-8825-372d9392983f" ;
+       rdfs:label """Uranine"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/WCTR/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_Triplet-wB ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 300 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.15 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:ECO_Triplet-wB-Rhodamine
+       a sosa:Sensor ;
+       dcterms:identifier "ea9d4a1f-c0ee-4f18-ba77-275e4473207b" ;
+       rdfs:label """Rhodamine"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/WCTR/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_Triplet-wB ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+
+sensmodreg:ECO_Triplet-wB-Phycocyanin
+       a sosa:Sensor ;
+       dcterms:identifier "1d954508-2307-4ead-8f82-6e80e14ef077" ;
+       rdfs:label """Phycocyanin"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PHYC/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_Triplet-wB ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+
+sensmodreg:ECO_Triplet-wB-Phycoerythrin
+       a sosa:Sensor ;
+       dcterms:identifier "07928569-49af-4242-bccb-e177c9d497ba" ;
+       rdfs:label """Phycoerythrin"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PHYC/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_Triplet-wB ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 175 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.09 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+

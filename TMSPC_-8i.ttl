@@ -1,0 +1,176 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:TMSPC_-8i.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:38:43+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:38:43+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:TMSPC_-8i
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "10370fc7-4981-4bc6-bb39-044e9976f731" ;
+       dcterms:title """TMSPC -8i Cell Holder""" ;
+       rdfs:comment """Tm analysis system consists of the following. • UV-Vis Spectrophotometer • TMSPC-8i 8-cell thermoelectrically temperature controlled cell holder • LabSolutions UV-Vis Tm software. This micro multi-cell can be used to measure eight&#13;
+samples at the same time using the same&#13;
+measurement conditions.&#13;
+In addition to previous micro multi-cell models&#13;
+with a 10 mm optical path length (with a 100 μL&#13;
+minimum sample volume) for satisfying&#13;
+high-sensitivity measurement needs, a new model&#13;
+with a 1 mm optical path length (with a 10 μL&#13;
+minimum sample volume) for measuring&#13;
+micro-quantities of expensive samples has been&#13;
+added to the lineup. Cells with a 1 mm optical path&#13;
+length can result in sample evaporation problems,&#13;
+but a new sealing method*, which suppresses the&#13;
+evaporation of samples by sealing the top side of&#13;
+the cell, enables reliable measurement of samples&#13;
+with high melting temperatures."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/shimadzu-corporation> ;
+       schema:model """TMSPC -8i""" ;
+       sosa:hasSubSystem sensmodreg:TMSPC_-8i-UV-Vis_UV-1900i , sensmodreg:TMSPC_-8i-UV-Vis_UV-2600i , sensmodreg:TMSPC_-8i-UV-Vis_UV-2700i ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/TMSPC_-8i.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/TMSPC_-8i.png> .
+
+sensmodreg:TMSPC_-8i-UV-Vis_UV-1900i
+       a sosa:Sensor ;
+       dcterms:identifier "fb1211ca-fae0-4e1f-9c7a-49299f8a9e7e" ;
+       rdfs:label """UV-Vis (UV-1900i)"""@en ;
+       rdfs:comment """Tm analysis system consists of the following. • UV-Vis Spectrophotometer • TMSPC-8i 8-cell thermoelectrically temperature controlled cell holder • LabSolutions UV-Vis Tm software. Conventional Tm analysis requires multiple steps, including checking the UV-Vis spectrum, annealing, measuring the melting curve, and analyzing data, with recording and data management performed separately. In the past, the spectrum measurement, annealing, and melting curve data were discrete. LabSolutions UV -Vis Tm software supports the entire process from measurement to analysis (Tm value calculation) with a menu that is easy to understand, even for those new to Tm analysis. It achieves a seamless workflow and efficient Tm analysis by performing time-consuming annealing, correction (background wavelength and temperature blank correction), and Tm value calculation (average or derivative methods) steps automatically. In addition, measurement data and analysis values are saved as a set, and various settings and operation histories are managed by an Audit Trail Log."""@en ;
+       sosa:isSubSystemOf sensmodreg:TMSPC_-8i ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 190 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:TMSPC_-8i-UV-Vis_UV-2600i
+       a sosa:Sensor ;
+       dcterms:identifier "d18dfb5f-1860-4b7b-a535-2021d79ff154" ;
+       rdfs:label """UV-Vis (UV-2600i)"""@en ;
+       rdfs:comment """Tm analysis system consists of the following. • UV-Vis Spectrophotometer • TMSPC-8i 8-cell thermoelectrically temperature controlled cell holder • LabSolutions UV-Vis Tm software. Conventional Tm analysis requires multiple steps, including checking the UV-Vis spectrum, annealing, measuring the melting curve, and analyzing data, with recording and data management performed separately. In the past, the spectrum measurement, annealing, and melting curve data were discrete. LabSolutions UV -Vis Tm software supports the entire process from measurement to analysis (Tm value calculation) with a menu that is easy to understand, even for those new to Tm analysis. It achieves a seamless workflow and efficient Tm analysis by performing time-consuming annealing, correction (background wavelength and temperature blank correction), and Tm value calculation (average or derivative methods) steps automatically. In addition, measurement data and analysis values are saved as a set, and various settings and operation histories are managed by an Audit Trail Log."""@en ;
+       sosa:isSubSystemOf sensmodreg:TMSPC_-8i ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 185 ;
+         schema:maxValue 900 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:TMSPC_-8i-UV-Vis_UV-2700i
+       a sosa:Sensor ;
+       dcterms:identifier "e6614f60-2f37-462c-b3b0-fed5af1a24d8" ;
+       rdfs:label """UV-Vis (UV-2700i)"""@en ;
+       rdfs:comment """Tm analysis system consists of the following. • UV-Vis Spectrophotometer • TMSPC-8i 8-cell thermoelectrically temperature controlled cell holder • LabSolutions UV-Vis Tm software. Conventional Tm analysis requires multiple steps, including checking the UV-Vis spectrum, annealing, measuring the melting curve, and analyzing data, with recording and data management performed separately. In the past, the spectrum measurement, annealing, and melting curve data were discrete. LabSolutions UV -Vis Tm software supports the entire process from measurement to analysis (Tm value calculation) with a menu that is easy to understand, even for those new to Tm analysis. It achieves a seamless workflow and efficient Tm analysis by performing time-consuming annealing, correction (background wavelength and temperature blank correction), and Tm value calculation (average or derivative methods) steps automatically. In addition, measurement data and analysis values are saved as a set, and various settings and operation histories are managed by an Audit Trail Log."""@en ;
+       sosa:isSubSystemOf sensmodreg:TMSPC_-8i ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 220 ;
+         schema:maxValue 1400 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+

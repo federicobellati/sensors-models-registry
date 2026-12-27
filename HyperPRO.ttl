@@ -1,0 +1,71 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:HyperPRO.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:37:34+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:37:34+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:HyperPRO
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "b78bcf62-d972-4d47-869c-5a72c3a692d5" ;
+       dcterms:title """Satlantic HyperPRO 2""" ;
+       rdfs:comment """The HyperPro is a lightweight profiling device available as a standard free-fall&#13;
+profiler or mounted on a lowering frame. The HyperPro is specifically designed to use the new hyperspectral OCR-3000&#13;
+series optical sensors to provide a versatile profiling platform for measuring the&#13;
+apparent optical properties of the ocean. The system addresses the issues of selfshadowing and ship induced disturbances while offering a wide dynamic range in&#13;
+an easy to deploy package."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/satlantic-lp> ;
+       schema:model """HyperPRO""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000773/> ;
+       sosa:hasSubSystem sensmodreg:HyperPRO-Satlantic_HyperPRO_2_sensor ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-422"""
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/HyperPRO.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/HyperPRO.jpg> .
+
+sensmodreg:HyperPRO-Satlantic_HyperPRO_2_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "4b596db3-6b34-4f5d-ae64-13f3fe86f435" ;
+       rdfs:label """Satlantic HyperPRO 2 sensor"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRW/> ;
+       sosa:isSubSystemOf sensmodreg:HyperPRO ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UWNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+
