@@ -1,0 +1,138 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:ECO_PAR.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:34:09+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:34:09+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:ECO_PAR
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "4cfd4ef4-c323-4948-8e17-87bfa382aec5" ;
+       dcterms:title """Seabird ECO PAR""" ;
+       rdfs:comment """Satlantic and WET Labs have partnered to develop the ECO-PAR™ sensor, which provides highly accurate measurements of PAR (400–700 nm) in all aquatic environments. Equipped with quality precision optics and proven Bio-wiper™ technology, the ECO-PAR™ sensor can be deployed for extended periods without a reduction in data quality caused by biofouling. Additionally, the ECO-PAR™ has optional internal data logging and power capabilities, precluding the need for an external logging device"""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sea-bird-electronics-inc> ;
+       schema:model """ECO PAR""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000417/> ;
+       sosa:hasSubSystem sensmodreg:ECO_PAR-Seabird_ECO_PAR_sensor ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Acetal co-polymer"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "63"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "280"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:value 80 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 7 ;
+         schema:maxValue 15 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232, analog 0-5 V"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 133 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue 0 ;
+         schema:maxValue 30 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 300 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/ECO_PAR.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/ECO_PAR.jpeg> .
+
+sensmodreg:ECO_PAR-Seabird_ECO_PAR_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "a2e28dba-028c-4cc9-b8e4-d42597f1ccba" ;
+       rdfs:label """Seabird ECO PAR sensor"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRW/> ;
+       sosa:isSubSystemOf sensmodreg:ECO_PAR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 400 ;
+         schema:maxValue 700 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+

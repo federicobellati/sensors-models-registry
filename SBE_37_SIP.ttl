@@ -1,0 +1,190 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:SBE_37_SIP.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:33:11+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:33:11+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:SBE_37_SIP
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "0d6c76f6-cb37-4b19-aa71-395736507ad6" ;
+       dcterms:title """SBE 37-SIP""" ;
+       rdfs:comment """The SBE 37-SIP pumped MicroCAT is a high-accuracy conductivity and temperature (pressure optional) recorder with Serial interface (RS-232 or RS-485), memory, and integral Pump. Externally powered, it can be used for moored applications requiring fast sampling. The MicroCAT is useful as a stand-alone monitoring device and is easily integrated with other instrumentation platforms. Data is output in real-time and can be recorded in memory; memory capacity exceeds 530,000 samples. Measured data and derived variables (salinity, sound velocity, depth, density) are output in engineering units."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sea-bird-electronics-inc> ;
+       schema:model """SBE 37 SIP""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000722/> ;
+       sosa:hasSubSystem sensmodreg:SBE_37_SIP-SBE_37-SIP_Conductivity , sensmodreg:SBE_37_SIP-SBE_37-SIP_Temperature , sensmodreg:SBE_37_SIP-SBE_37-SIP_Optical_pressure ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Titanium"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "66.3"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "489.2"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "3"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232 / RS-485"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 138.69 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 7000 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/SBE_37_SIP.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/SBE_37_SIP.JPG> .
+
+sensmodreg:SBE_37_SIP-SBE_37-SIP_Conductivity
+       a sosa:Sensor ;
+       dcterms:identifier "9d9843f8-f831-4457-8344-5d0eb5e14e7a" ;
+       rdfs:label """SBE 37-SIP Conductivity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CNDC/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_37_SIP ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2.9999999999999997E-4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 7 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1.0000000000000001E-5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] .
+
+sensmodreg:SBE_37_SIP-SBE_37-SIP_Temperature
+       a sosa:Sensor ;
+       dcterms:identifier "d7a1b945-521d-436e-8db3-6b1729d10e23" ;
+       rdfs:label """SBE 37-SIP Temperature"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/TEMP/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_37_SIP ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2E-3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -5 ;
+         schema:maxValue 35 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1E-4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] .
+
+sensmodreg:SBE_37_SIP-SBE_37-SIP_Optical_pressure
+       a sosa:Sensor ;
+       dcterms:identifier "a8346a21-3a3b-4c0e-a5dc-e5506ac08ad7" ;
+       rdfs:label """SBE 37-SIP Optical pressure"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P09/current/PRES/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_37_SIP ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 2E-3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] .
+

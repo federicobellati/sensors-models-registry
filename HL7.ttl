@@ -1,0 +1,456 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:HL7.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:36:30+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:36:30+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:HL7
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "5c593794-b0f8-4425-9c43-56704afab635" ;
+       dcterms:title """OTT-Hydrolab HL7""" ;
+       rdfs:comment """The HYDROLAB HL7 multiparameter sonde offers a versatile, durable and practical solution to the day to day needs of monitoring programs for both simple and complex deployments. The HL7 sonde with a large sensor suite is able to thrive in demanding environmental conditions for long term continuous monitoring. Bio-fouling is minimized when equipped with the central cleaning brush and performance is maximized with an advanced power management system. The HL7 sonde has a temperature sensor, seven external sensor ports and an optional internal depth sensor. It helps environmental scientists to correctly log data autonomously and easily integrate into real time telemetry systems. The HYDROLAB Operating Software streamlines data collection and calibration tasks necessary to validate accurate data. Calibration logs and metadata are also available to help with QA/ QC requirements."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/ott-hydromet> ;
+       schema:model """HL7""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000722/> ;
+       sosa:hasSubSystem sensmodreg:HL7-Temperature , sensmodreg:HL7-Self-Cleaning_Turbidity , sensmodreg:HL7-ORP , sensmodreg:HL7-Conductivity , sensmodreg:HL7-Depth , sensmodreg:HL7-Cyanobacteria_Blue-green_algae , sensmodreg:HL7-Hach_LDO_Dissolved_Oxygen , sensmodreg:HL7-Chlorophyll_a , sensmodreg:HL7-Ion-Selective_Electrodes , sensmodreg:HL7-pH ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "98"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "4.5"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "inputPowerRange" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+         schema:minValue 24 ;
+         schema:maxValue 24 ;
+         schema:unitCode <http://qudt.org/vocab/unit/W>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 6 ;
+         schema:maxValue 24 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> ;
+         schema:value "4000" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MegaBYTE>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232 / RS-485"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 664 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 200 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/HL7.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/HL7.jpg> .
+
+sensmodreg:HL7-Temperature
+       a sosa:Sensor ;
+       dcterms:identifier "514b0bf4-a4fc-4cff-a433-6d0d92fc1ecc" ;
+       rdfs:label """Temperature"""@en ;
+       rdfs:comment """Provides compensation data for LDO, conductivity, pH and for the depth sensors. Temperature sensor integrated in every sonde. 316 stainless steel for corrosion resistance"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/TEMP/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -5 ;
+         schema:maxValue 50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] .
+
+sensmodreg:HL7-Self-Cleaning_Turbidity
+       a sosa:Sensor ;
+       dcterms:identifier "c63db0ed-1d9c-4d35-a126-f4844e1d83e5" ;
+       rdfs:label """Self-Cleaning Turbidity"""@en ;
+       rdfs:comment """Self-cleaning system can be adjusted up to 5 cleaning cycles. 3000 NTU measurement range permits turbidity measurement even during heavy rain or other events"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/OPBS/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 3000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/>
+       ] .
+
+sensmodreg:HL7-ORP
+       a sosa:Sensor ;
+       dcterms:identifier "3964603c-a89c-4787-a249-b74652243e41" ;
+       rdfs:label """ORP"""@en ;
+       rdfs:comment """Simple platinum strip discharges or absorbs electrons. Chemical reactions are observed and ion activity is determined. Identifies oxidising or reducing properties of a solution"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/WBRX/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 20 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -999 ;
+         schema:maxValue 999 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/>
+       ] .
+
+sensmodreg:HL7-Conductivity
+       a sosa:Sensor ;
+       dcterms:identifier "06d63e59-73a5-4cc9-bb51-16ef37929ab3" ;
+       rdfs:label """Conductivity"""@en ;
+       rdfs:comment """Reliable measurements with open cell design. Sediment drops to bottom of cell and bubbles to rise to top. Ideal for use under changing environmental conditions. Easily cleaned with cotton swab"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CNDC/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/SCPM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/SCPM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1E-4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/SCPM/>
+       ] .
+
+sensmodreg:HL7-Depth
+       a sosa:Sensor ;
+       dcterms:identifier "e2183396-91b1-4be1-b1a0-2e4a4183fb57" ;
+       rdfs:label """Depth"""@en ;
+       rdfs:comment """Measures absolute hydrostatic pressure from an internal diaphragm. Optimized for depths down to 25m, 100m, or 200m"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/AHGT/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 200 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUMV/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULAA/>
+       ] .
+
+sensmodreg:HL7-Cyanobacteria_Blue-green_algae
+       a sosa:Sensor ;
+       dcterms:identifier "71f5fd74-ac1c-4100-946f-89a75a392fd6" ;
+       rdfs:label """Cyanobacteria (Blue-green algae)"""@en ;
+       rdfs:comment """Real-time, insitu measurement. Recognise potential algae bloom. Adjustable Secondary Standard to correlate to a known dye concentration. Available in two forms, one for detecting phycocyanin (fresh water), and one for detecting phycoerythrin (marine water)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PHYC/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 40000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.02 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:HL7-Hach_LDO_Dissolved_Oxygen
+       a sosa:Sensor ;
+       dcterms:identifier "0dbc6e80-3663-4810-b441-7f07f97194cc" ;
+       rdfs:label """Hach LDO® Dissolved Oxygen"""@en ;
+       rdfs:comment """Extremely high precision with the optical Luminescent Dissolved Oxygen measurement method. Calibrations last up to 1 year. Easy to maintain"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/DOXY/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 60 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/>
+       ] .
+
+sensmodreg:HL7-Chlorophyll_a
+       a sosa:Sensor ;
+       dcterms:identifier "2990924e-74cb-4cd9-b999-2b2be9d007c3" ;
+       rdfs:label """Chlorophyll a"""@en ;
+       rdfs:comment """Excellent turbidity rejection due to small sample volume design. Very precise, selective measurement through electronic filtering of ambient light and by using high quality optical components"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CPWC/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] .
+
+sensmodreg:HL7-Ion-Selective_Electrodes
+       a sosa:Sensor ;
+       dcterms:identifier "a2b67dfe-34a5-496a-8a6c-c5c805639f03" ;
+       rdfs:label """Ion-Selective Electrodes"""@en ;
+       rdfs:comment """Available for the measurement of ammonium, nitrate or chloride"""@en ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMGL/>
+       ] .
+
+sensmodreg:HL7-pH
+       a sosa:Sensor ;
+       dcterms:identifier "f60e430e-a187-4dd4-93de-d0f49549d23b" ;
+       rdfs:label """pH"""@en ;
+       rdfs:comment """Independent reference electrode can be quickly and easily refilled. pH sensor doesn’t have to be replaced when the reference electrode is empty. Choice of standard or integrated refillable reference allows flexibility in sonde configuration"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/ALKY/> ;
+       sosa:isSubSystemOf sensmodreg:HL7 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 14 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUPH/>
+       ] .
+

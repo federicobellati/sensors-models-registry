@@ -1,0 +1,97 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:SQ26-08.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:38:36+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:38:36+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:SQ26-08
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "7dd5f09f-b344-4202-9b80-a47d9d000123" ;
+       dcterms:title """Sensor Technology SQ26-08""" ;
+       rdfs:comment """The SQ26-08 must be used with a recording device or preamplifier equipped with a bias-powered (plug-in-power) microphone input. Applications: kayaking, recreation, tourism, environmental science, general cetacean research, educational programs, contact microphone, geophone, capturing sounds of the natural underwater environment for ecoart, adding underwater sounds to video recordings."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sensor-technology-ltd> ;
+       schema:model """SQ26-08""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000767/> ;
+       sosa:hasSubSystem sensmodreg:SQ26-08-Sensor_Technology_SQ26-08_sensor ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "32"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 2 ;
+         schema:maxValue 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 70 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/SQ26-08.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/SQ26-08.jpg> .
+
+sensmodreg:SQ26-08-Sensor_Technology_SQ26-08_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "37096060-13e9-4a68-92ad-c950c616d9e1" ;
+       rdfs:label """Sensor Technology SQ26-08 sensor"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/NOYS/> ;
+       sosa:isSubSystemOf sensmodreg:SQ26-08 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UTHZ/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 3000 ;
+         schema:maxValue 30000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UTHZ/>
+       ] .
+

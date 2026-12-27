@@ -1,0 +1,369 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:WeatherStation_200WX.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:32:18+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:32:18+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:WeatherStation_200WX
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "e26d501f-ce67-4205-881c-5f893b52e752" ;
+       dcterms:title """AirMar WeatherStation 200WX""" ;
+       rdfs:comment """Sensor calculates the dynamic true wind speed and direction based upon the apparent wind (the wind you would feel on your hand if you held it out while moving), speed of the vehicle, and vehicle heading. Its internal 10 Hz GPS and three-axis electronic compass provide heading, position, speed-over-ground, and course-over-ground functionality that is necessary for dynamic true wind-data processing on a moving vehicle"""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/airmar-technology-corporation> ;
+       schema:model """WeatherStation 200WX""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000071/> ;
+       sosa:hasSubSystem sensmodreg:WeatherStation_200WX-Wind_direction_sensor_of_AirMar_WeatherStation_200WX , sensmodreg:WeatherStation_200WX-Barometer_sensor_of_AirMar_WeatherStation_200WX , sensmodreg:WeatherStation_200WX-Air_sensor_of_AirMar_WeatherStation_200WX , sensmodreg:WeatherStation_200WX-Humidity_and_Dew_sensor_of_AirMar_WeatherStation_200WX , sensmodreg:WeatherStation_200WX-Wind_speed_sensor_of_AirMar_WeatherStation_200WX , sensmodreg:WeatherStation_200WX-GPS_sensor_of_AirMar_WeatherStation_200WX ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "72"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.3"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "inputPowerRange" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+         schema:minValue 0.9 ;
+         schema:maxValue 0.9 ;
+         schema:unitCode <http://qudt.org/vocab/unit/W>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:value 75 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 9 ;
+         schema:maxValue 40 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage_type" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0010/> ;
+         schema:value """NMEA protocol"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "outputDataFormat" ;
+         schema:value "ascii"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """Serial RS-232, Serial RS-422, CAN"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 131 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -25 ;
+         schema:maxValue 55 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/WeatherStation_200WX.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/WeatherStation_200WX.png> .
+
+sensmodreg:WeatherStation_200WX-Wind_direction_sensor_of_AirMar_WeatherStation_200WX
+       a sosa:Sensor ;
+       dcterms:identifier "b2a769c3-cca9-4dba-9f28-5b3eaa72b646" ;
+       rdfs:label """Wind direction sensor of AirMar WeatherStation 200WX"""@en ;
+       rdfs:comment """Ultrasonic measurement of apparent and Dynamic true wind speed and direction"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:WeatherStation_200WX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 359.9 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:WeatherStation_200WX-Barometer_sensor_of_AirMar_WeatherStation_200WX
+       a sosa:Sensor ;
+       dcterms:identifier "05edec60-8366-48ea-baaf-dfec7c01ffdc" ;
+       rdfs:label """Barometer sensor of AirMar WeatherStation 200WX"""@en ;
+       rdfs:comment """Barometric pressure"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CAPH/> ;
+       sosa:isSubSystemOf sensmodreg:WeatherStation_200WX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 300 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:WeatherStation_200WX-Air_sensor_of_AirMar_WeatherStation_200WX
+       a sosa:Sensor ;
+       dcterms:identifier "9783937c-aaf0-4155-af37-02cce9697140" ;
+       rdfs:label """Air sensor of AirMar WeatherStation 200WX"""@en ;
+       rdfs:comment """Air and wind chill temperature"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:WeatherStation_200WX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 1.1000000000000001 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -40 ;
+         schema:maxValue 80 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:WeatherStation_200WX-Humidity_and_Dew_sensor_of_AirMar_WeatherStation_200WX
+       a sosa:Sensor ;
+       dcterms:identifier "ce5f1652-feba-4018-9b27-0e94c766442d" ;
+       rdfs:label """Humidity and Dew sensor of AirMar WeatherStation 200WX"""@en ;
+       rdfs:comment """Relative humidity (field serviceable option)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CHUM/> ;
+       sosa:isSubSystemOf sensmodreg:WeatherStation_200WX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:WeatherStation_200WX-Wind_speed_sensor_of_AirMar_WeatherStation_200WX
+       a sosa:Sensor ;
+       dcterms:identifier "f4f2bd2c-c33c-4bc5-a103-f8c884cef2e9" ;
+       rdfs:label """Wind speed sensor of AirMar WeatherStation 200WX"""@en ;
+       rdfs:comment """Ultrasonic measurement of apparent and Dynamic true wind speed and direction"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:WeatherStation_200WX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UKNT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 40 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:WeatherStation_200WX-GPS_sensor_of_AirMar_WeatherStation_200WX
+       a sosa:Sensor ;
+       dcterms:identifier "dd70fc49-e5b7-49a7-92fc-1a4953561cbf" ;
+       rdfs:label """GPS sensor of AirMar WeatherStation 200WX"""@en ;
+       rdfs:comment """GPS position, speed over ground, and course over ground"""@en ;
+       sosa:isSubSystemOf sensmodreg:WeatherStation_200WX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+

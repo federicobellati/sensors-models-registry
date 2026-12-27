@@ -1,0 +1,153 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:t003_TRH.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:38:06+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:38:06+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:t003_TRH
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "9304dccf-eb06-427b-aed4-fedb0b346c6f" ;
+       dcterms:title """t003 TRH""" ;
+       rdfs:comment """TRH provides accurate and reliable measurements of relative air humidity. The sensing component features a laser-cut polymer capacitive transducer with an integrated system on an electronic signal conditioning board. The sensing element is embedded in a filter structure that provides excellent resistance even under critical operating conditions due to the presence of water, dust, dirt, oil or chemicals. This arrangement makes the sensing element more immune to aging and, consequently, reconditioning and calibration. The generously sized protective shield is made of non-hygroscopic, UV-stabilized plastic material that reproduces an ideal measurement environment, ventilated and protected from sunlight. The sensor comes complete with power and signal cable (4 m)."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/siap-micros> ;
+       schema:model """t003 TRH""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000765/> ;
+       sosa:hasSubSystem sensmodreg:t003_TRH-t003_TRH_sensor ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Radiation Shield in ASA"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "180"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "1.2"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:minValue 4 ;
+         schema:maxValue 20 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 7 ;
+         schema:maxValue 30 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-485"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 330 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -30 ;
+         schema:maxValue 60 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingHumidity" ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://qudt.org/vocab/unit/PERCENT>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/t003_TRH.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/t003_TRH.jpg> .
+
+sensmodreg:t003_TRH-t003_TRH_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "809feedb-bdcb-4779-a15e-fd42e8b97eec" ;
+       rdfs:label """t003 TRH sensor"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CHUM/> ;
+       sosa:isSubSystemOf sensmodreg:t003_TRH ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2 ;
+         schema:unitCode "NA"
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.01 ;
+         schema:unitCode "NA"
+       ] .
+

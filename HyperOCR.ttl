@@ -1,0 +1,253 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:HyperOCR.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:36:16+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:36:16+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:HyperOCR
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "bba11999-249e-452d-8366-6868d714ccb2" ;
+       dcterms:title """HyperOCR""" ;
+       rdfs:comment """The Hyperspectral Ocean Color Radiometer (HyperOCR) provides 136 channels of precision calibrated optical data from 350 to 800 nm. The HyperOCR can easily integrate into third-party equipment or connect directly to a computer for real-time measurements"""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sea-bird-electronics-inc> ;
+       schema:model """HyperOCR""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000773/> ;
+       sosa:hasSubSystem sensmodreg:HyperOCR-Irradiance_air , sensmodreg:HyperOCR-Irradiance_water , sensmodreg:HyperOCR-Radiance_air , sensmodreg:HyperOCR-Radiance_water ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "60"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "1"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 9 ;
+         schema:maxValue 18 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-422, RS-232, RS-485"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 399 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -10 ;
+         schema:maxValue 50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 300 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/HyperOCR.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/HyperOCR.jpeg> .
+
+sensmodreg:HyperOCR-Irradiance_air
+       a sosa:Sensor ;
+       dcterms:identifier "f053fb97-84db-4b7c-b954-617d8d3ce0d0" ;
+       rdfs:label """Irradiance (air)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRA/> ;
+       sosa:isSubSystemOf sensmodreg:HyperOCR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 305 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:HyperOCR-Irradiance_water
+       a sosa:Sensor ;
+       dcterms:identifier "62de1bb0-5b8b-42c4-ad9d-b109152ff5f5" ;
+       rdfs:label """Irradiance (water)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRW/> ;
+       sosa:isSubSystemOf sensmodreg:HyperOCR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 305 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:HyperOCR-Radiance_air
+       a sosa:Sensor ;
+       dcterms:identifier "15ad687f-f00b-4498-8d8b-0d6304b06306" ;
+       rdfs:label """Radiance (air)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRA/> ;
+       sosa:isSubSystemOf sensmodreg:HyperOCR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 305 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:HyperOCR-Radiance_water
+       a sosa:Sensor ;
+       dcterms:identifier "b29c3915-fd40-4d6e-9464-9da27ca05d3b" ;
+       rdfs:label """Radiance (water)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/VSRW/> ;
+       sosa:isSubSystemOf sensmodreg:HyperOCR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 305 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+

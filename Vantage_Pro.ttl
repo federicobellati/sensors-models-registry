@@ -1,0 +1,315 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:Vantage_Pro.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:32:09+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:32:09+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:Vantage_Pro
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "868f43ea-2c1e-4684-852e-72d777559c7e" ;
+       dcterms:title """Davis Vantage PRO""" ;
+       rdfs:comment """The Vantage Pro Wireless Weather Station include two components: the Integrated Sensor Suite (ISS) which houses and manages the external sensor array; and the console which provides the user interface, data display, A/D conversion, and calculations. The ISS and Vantage Pro console communicate via an FCCcertified, licensefree transmitter and receiver. Userselectable DavisTalk ID codes allow up to eight stations to coexist in the same geographic area. The console may be powered by batteries or by the included ACpower adapter. The wireless ISS is solar powered with a battery backup. Use WeatherLInk for Vantage Pro to interface your weather station with a computer, to log weather data, and to upload weather information to the internet."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/davis-instruments> ;
+       schema:model """Vantage Pro""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000071/> ;
+       sosa:hasSubSystem sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Air_Pressure_Sensor_sensor , sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Thermometer_sensor , sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Humidity_Sensor_sensor , sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Anemometer_sensor_1 , sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Anemometer_sensor_2 , sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Rain_Gauge_sensor , sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Radiation_Measurement_System_sensor ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "UVresistant ABS plastic"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "156"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "264"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.85"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:value 0.67 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 4 ;
+         schema:maxValue 6 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "outputDataFormat" ;
+         schema:value "ascii"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 38 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -40 ;
+         schema:maxValue +65 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/Vantage_Pro.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/Vantage_Pro.jpg> .
+
+sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Air_Pressure_Sensor_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "5d969a39-97a6-4ced-9c91-723f24cfa93d" ;
+       rdfs:label """Davis Vantage PRO Air Pressure Sensor sensor"""@en ;
+       rdfs:comment """The Pressure sensor of Vantage Pro Wireless Weather Station"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CAPH/> ;
+       sosa:isSubSystemOf sensmodreg:Vantage_Pro ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Thermometer_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "1a4d49c2-e58a-4637-9c04-e0a5a0034fe3" ;
+       rdfs:label """Davis Vantage PRO Thermometer sensor"""@en ;
+       rdfs:comment """The Temperature sensor of Vantage Pro Wireless Weather Station"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CDTA/> ;
+       sosa:isSubSystemOf sensmodreg:Vantage_Pro ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Humidity_Sensor_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "76bfb6a6-8704-47c0-8f80-d90f1a673571" ;
+       rdfs:label """Davis Vantage PRO Humidity Sensor sensor"""@en ;
+       rdfs:comment """The Relative Humidity sensor of Vantage Pro Wireless Weather Station"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CHUM/> ;
+       sosa:isSubSystemOf sensmodreg:Vantage_Pro ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.03 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Anemometer_sensor_1
+       a sosa:Sensor ;
+       dcterms:identifier "3a10ac91-123f-4170-b632-e5a04d1c88d7" ;
+       rdfs:label """Davis Vantage PRO Anemometer sensor 1"""@en ;
+       rdfs:comment """The Wind Direction sensor of Vantage Pro Wireless Weather Station"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:Vantage_Pro ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 7 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Anemometer_sensor_2
+       a sosa:Sensor ;
+       dcterms:identifier "a6671a4d-c4c4-4521-8871-4367a4542cef" ;
+       rdfs:label """Davis Vantage PRO Anemometer sensor 2"""@en ;
+       rdfs:comment """The Wind Speed sensor of Vantage Pro Wireless Weather Station"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:Vantage_Pro ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Rain_Gauge_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "a56c4479-cf4c-402a-92bc-57c32f257bc5" ;
+       rdfs:label """Davis Vantage PRO Rain Gauge sensor"""@en ;
+       rdfs:comment """The Precipitation sensor of Vantage Pro Wireless Weather Station"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CPRP/> ;
+       sosa:isSubSystemOf sensmodreg:Vantage_Pro ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:Vantage_Pro-Davis_Vantage_PRO_Radiation_Measurement_System_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "ef87900c-a422-47a6-b573-946a31887cbe" ;
+       rdfs:label """Davis Vantage PRO Radiation Measurement System sensor"""@en ;
+       rdfs:comment """The Total Radiation sensor of Vantage Pro Wireless Weather Station"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CSLR/> ;
+       sosa:isSubSystemOf sensmodreg:Vantage_Pro ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/JMSQ/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 40 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/JMSQ/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 5 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+

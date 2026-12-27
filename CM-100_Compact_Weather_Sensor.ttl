@@ -1,0 +1,368 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:CM-100_Compact_Weather_Sensor.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:32:03+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:32:03+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:CM-100_Compact_Weather_Sensor
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "ac113651-af7c-42a2-b068-7bae34a08ae8" ;
+       dcterms:title """CM-100 Compact Weather Sensor""" ;
+       rdfs:comment """The CM-100 Compact Weather Sensor is the next-generation weather instrument that measures temperature, relative humidity, wind speed, wind direction, and barometric pressure in a single compact, rugged unit. The CM-100 Compact Weather Sensor integrates a unique folded-path, low-power sonic anemometer, the Sonimometer™, with a multi-element temperature sensor, fast-response capacitive relative humidity sensor, state-of-the-art barometric pressure sensor and an internal flux-gate compass for automatic alignment of wind direction to magnetic north for quick deployment (true/magnetic North offset is adjustable by the user through software command). The result is a professional grade Compact Weather Sensor designed for reliability, longevity, and ease of installation.&#13;
+The small footprint and power effi ciency of the CM-100 Compact Weather Sensor make it ideal for remote regions, urban environments, air quality networks, construction/remediation sites, and other network applications. The unit can be used in permanent (cooperative weather networks, schools, public information dissemination) or temporary (emergency response, audit, research program support) installations.&#13;
+Designed for maximum portability and utility, the CM-100 Compact Weather Sensor is uniquely applicable for rapid deployment and use by one person under all conditions. The unit may be mounted on a tripod or vehicle mast.&#13;
+Data output is a serial, digital message that can be interfaced to most data logging systems. Software is provided for user interface."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/stevens-water> ;
+       schema:model """CM-100 Compact Weather Sensor""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000071/> ;
+       sosa:hasSubSystem sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Wind_speed , sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Wind_direction , sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Temperature , sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Relative_humidity , sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Pressure , sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Compass ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Aluminum and stainless steel"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "101.6"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "292.1"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.91"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:value 20 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 10 ;
+         schema:maxValue 18 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232, RS-485, SDI-12, MODBUS"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -50 ;
+         schema:maxValue +70 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingHumidity" ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://qudt.org/vocab/unit/PERCENT>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/CM-100_Compact_Weather_Sensor.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/CM-100_Compact_Weather_Sensor.jpg> .
+
+sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Wind_speed
+       a sosa:Sensor ;
+       dcterms:identifier "431fc4b7-ebe8-466a-8631-024e08638862" ;
+       rdfs:label """CM-100 Compact Weather Sensor Wind speed"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:CM-100_Compact_Weather_Sensor ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Wind_direction
+       a sosa:Sensor ;
+       dcterms:identifier "85e4e72d-584c-4ca5-95ca-c2f2cb2ac373" ;
+       rdfs:label """CM-100 Compact Weather Sensor Wind direction"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:CM-100_Compact_Weather_Sensor ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 360 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Temperature
+       a sosa:Sensor ;
+       dcterms:identifier "28ba566c-4d50-481d-bd66-e2780ed60816" ;
+       rdfs:label """CM-100 Compact Weather Sensor Temperature"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CDTA/> ;
+       sosa:isSubSystemOf sensmodreg:CM-100_Compact_Weather_Sensor ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -50 ;
+         schema:maxValue +50 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Relative_humidity
+       a sosa:Sensor ;
+       dcterms:identifier "92f55e29-7cd9-4c35-b12d-cb4440ab310f" ;
+       rdfs:label """CM-100 Compact Weather Sensor Relative humidity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CHUM/> ;
+       sosa:isSubSystemOf sensmodreg:CM-100_Compact_Weather_Sensor ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Pressure
+       a sosa:Sensor ;
+       dcterms:identifier "404def21-13b6-47c8-ab27-878150f455a5" ;
+       rdfs:label """CM-100 Compact Weather Sensor Pressure"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CAPH/> ;
+       sosa:isSubSystemOf sensmodreg:CM-100_Compact_Weather_Sensor ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.35 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 600 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:CM-100_Compact_Weather_Sensor-CM-100_Compact_Weather_Sensor_Compass
+       a sosa:Sensor ;
+       dcterms:identifier "22c36ba6-18c2-4ee8-801b-da25ac98a499" ;
+       rdfs:label """CM-100 Compact Weather Sensor Compass"""@en ;
+       sosa:isSubSystemOf sensmodreg:CM-100_Compact_Weather_Sensor ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 1 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+

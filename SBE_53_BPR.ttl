@@ -1,0 +1,234 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:SBE_53_BPR.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:33:00+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:33:00+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:SBE_53_BPR
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "2dc27334-d155-4415-949e-2288d4e129b0" ;
+       dcterms:title """SBE 53 Bottom Pressure Recorder""" ;
+       rdfs:comment """The SBE 53 BPR measures full ocean depth water level with extremely high resolution, accuracy, and stability. The SBE 53 combines a uniquely precise and stable time base with low power frequency acquisition circuitry, Paroscientific Digiquartz® pressure transducer, non-volatile 32 MB FLASH memory, and a precision thermometer, to provide unprecedented bottom pressure recording capability. An optional conductivity sensor (SBE 4M) can be added to provide salinity data as well"""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sea-bird-electronics-inc> ;
+       schema:model """SBE 53 BPR""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000722/> ;
+       sosa:hasSubSystem sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Pressure , sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Temperature_internal_thermistor , sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Temperature_external_thermistor , sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Conductivity ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Titanium"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "99"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "14.5"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 12 ;
+         schema:maxValue 24 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> ;
+         schema:value "32" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MegaBYTE>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 945 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 7000 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/SBE_53_BPR.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/SBE_53_BPR.jpg> .
+
+sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Pressure
+       a sosa:Sensor ;
+       dcterms:identifier "b922c652-dd58-4d57-897b-b80875dbfb7d" ;
+       rdfs:label """SBE 53 Bottom Pressure Recorder Pressure"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P09/current/PRES/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_53_BPR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 4.4999999999999998E-2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPM/>
+       ] .
+
+sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Temperature_internal_thermistor
+       a sosa:Sensor ;
+       dcterms:identifier "e7edf229-7342-4674-86be-143f7efa4b78" ;
+       rdfs:label """SBE 53 Bottom Pressure Recorder Temperature (internal thermistor)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/TEMP/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_53_BPR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -5 ;
+         schema:maxValue 35 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1E-3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] .
+
+sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Temperature_external_thermistor
+       a sosa:Sensor ;
+       dcterms:identifier "4e39ef17-5a49-422e-b576-b0ac5736499d" ;
+       rdfs:label """SBE 53 Bottom Pressure Recorder Temperature (external thermistor)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/TEMP/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_53_BPR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2E-3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -5 ;
+         schema:maxValue 35 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1E-4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] .
+
+sensmodreg:SBE_53_BPR-SBE_53_Bottom_Pressure_Recorder_Conductivity
+       a sosa:Sensor ;
+       dcterms:identifier "2b629332-574d-41da-8aa8-20f9b0c1d067" ;
+       rdfs:label """SBE 53 Bottom Pressure Recorder Conductivity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CNDC/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_53_BPR ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 7 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 2.0000000000000002E-5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] .
+

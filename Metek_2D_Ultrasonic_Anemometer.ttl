@@ -1,0 +1,267 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:34:40+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:34:40+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "86eedf0d-1c34-4603-8a04-789f1d1ce8e0" ;
+       dcterms:title """2D Ultrasonic Anemometer""" ;
+       rdfs:comment """The new 2D Ultrasonic Anemometer is designed for simultaneous measurement of horizontal wind speed and wind direction parameters as well as the acoustic temperature, without use of any moving parts."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/metek-meteorologische-messtechnik-gmbh> ;
+       schema:model """Metek 2D Ultrasonic Anemometer""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000661/> ;
+       sosa:hasSubSystem sensmodreg:Metek_2D_Ultrasonic_Anemometer-Wind_speed , sensmodreg:Metek_2D_Ultrasonic_Anemometer-Wind_direction , sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_pressure , sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_humidity , sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_temperature , sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_density ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Stainless steel V4A"@en
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "221"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "1.4"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:value 100 ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:value 24 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "outputDataFormat" ;
+         schema:value "ascii"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-422 full duplex / RS-485 half duplex"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 220 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/Metek_2D_Ultrasonic_Anemometer.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/Metek_2D_Ultrasonic_Anemometer.jpg> .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer-Wind_speed
+       a sosa:Sensor ;
+       dcterms:identifier "9c1a420b-a324-4dfe-891f-c7835294f93b" ;
+       rdfs:label """Wind speed"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:Metek_2D_Ultrasonic_Anemometer ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UVAA/>
+       ] .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer-Wind_direction
+       a sosa:Sensor ;
+       dcterms:identifier "4acfbfba-ac76-40f4-959a-b188eb75df5c" ;
+       rdfs:label """Wind direction"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/EWSB/> ;
+       sosa:isSubSystemOf sensmodreg:Metek_2D_Ultrasonic_Anemometer ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 359 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UAAA/>
+       ] .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_pressure
+       a sosa:Sensor ;
+       dcterms:identifier "27865900-f0b2-4bac-8ffc-5b386c903eb8" ;
+       rdfs:label """Air pressure"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CAPH/> ;
+       sosa:isSubSystemOf sensmodreg:Metek_2D_Ultrasonic_Anemometer ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 300 ;
+         schema:maxValue 1100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/HPAX/>
+       ] .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_humidity
+       a sosa:Sensor ;
+       dcterms:identifier "2a920c62-9ee5-48ac-8428-bd53c0fdd966" ;
+       rdfs:label """Air humidity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CHUM/> ;
+       sosa:isSubSystemOf sensmodreg:Metek_2D_Ultrasonic_Anemometer ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_temperature
+       a sosa:Sensor ;
+       dcterms:identifier "da7516b1-b9be-4a1d-aa52-0f1f0cfeeaa6" ;
+       rdfs:label """Air temperature"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CDTA/> ;
+       sosa:isSubSystemOf sensmodreg:Metek_2D_Ultrasonic_Anemometer ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -55 ;
+         schema:maxValue 80 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] .
+
+sensmodreg:Metek_2D_Ultrasonic_Anemometer-Air_density
+       a sosa:Sensor ;
+       dcterms:identifier "d97a814c-a0e4-496e-bb6c-548c7b11b2a0" ;
+       rdfs:label """Air density"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/OMET/> ;
+       sosa:isSubSystemOf sensmodreg:Metek_2D_Ultrasonic_Anemometer ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UKMC/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0.4 ;
+         schema:maxValue 1.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UKMC/>
+       ] .
+

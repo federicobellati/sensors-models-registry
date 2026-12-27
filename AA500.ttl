@@ -1,0 +1,60 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:AA500.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:38:39+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:38:39+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:AA500
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "d42eccf6-b15d-474e-aa2e-b35b15e5bcc7" ;
+       dcterms:title """SEAL AA500 AutoAnalyzer""" ;
+       rdfs:comment """The AA500 is the top-of-the-line AutoAnalyzer incorporating the latest innovations to deliver your laboratory the freedom of total automation while achieving very high precision and the lowest detections levels. The AA500 is the AutoAnalyzer you’ve been waiting for- total automation, ultralow detection, multitest chemistries, high throughput."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/seal-analytical> ;
+       schema:model """AA500""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000663/> ;
+       sosa:hasSubSystem sensmodreg:AA500-SEAL_AA500_AutoAnalyzer_sensor ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/AA500.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/AA500.jpg> .
+
+sensmodreg:AA500-SEAL_AA500_AutoAnalyzer_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "c16d2fbd-b27a-48fa-9b84-18d57930d67c" ;
+       rdfs:label """SEAL AA500 AutoAnalyzer sensor"""@en ;
+       sosa:isSubSystemOf sensmodreg:AA500 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPOX/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+

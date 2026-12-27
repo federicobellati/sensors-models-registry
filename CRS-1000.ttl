@@ -1,0 +1,86 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:CRS-1000.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:39:26+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:39:26+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:CRS-1000
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "1deaa961-239a-446d-83b2-8c1e735b5bfe" ;
+       dcterms:title """CRS-1000""" ;
+       rdfs:comment """Cosmic-ray neutron probe with an integrated data logger, powered by 6 to 26 V DC (typical current draw about 150 mA at 12 V, i.e. about 1.8 W; the wattage is derived, not stated in the datasheet) and able to run from solar panels. Switched regulated 5 V and 12 V outputs. Logger I/O: 4 single-ended analog inputs (0-5 V), 4 analog outputs (16-bit DAC, 0-5 V), 4 TTL digital ports and 4 solid-state relays (30 V DC, 1.2 A). Internal relative humidity accuracy about 3 %, internal temperature accuracy about 1 degree, barometric pressure resolution 0.1 mbar. Remote link via Iridium satellite (data emailed as often as every hour) or GSM modem; USB for local access. Data on removable SD card backed up on an internal mini-SD card; also readable from a MySQL database or a password-protected web page."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/hydroinnova-llc> ;
+       schema:model """CRS-1000""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000825/> ;
+       sosa:hasSubSystem sensmodreg:CRS-1000-CRS-1000_neutron_detector ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "inputPowerRange" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+         schema:minValue 1.8 ;
+         schema:maxValue 1.8 ;
+         schema:unitCode <http://qudt.org/vocab/unit/W>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage_type" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0010/> ;
+         schema:value """SD card"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """Iridium, GSM, USB"""
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/CRS-1000.pdf> .
+
+sensmodreg:CRS-1000-CRS-1000_neutron_detector
+       a sosa:Sensor ;
+       dcterms:identifier "aad0a034-eab0-4398-9b7f-b78bc4302b64" ;
+       rdfs:label """CRS-1000 neutron detector"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/LWET/> ;
+       sosa:isSubSystemOf sensmodreg:CRS-1000 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCNT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+

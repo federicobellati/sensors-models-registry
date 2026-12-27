@@ -1,0 +1,430 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:Cyclops-7F.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:35:01+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:35:01+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:Cyclops-7F
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "0ac8c737-d356-45a4-8889-79695f92dbac" ;
+       dcterms:title """Cyclops-7F Submersible Sensors""" ;
+       rdfs:comment """The Turner Designs Cyclops-7F Submersible Sensor is an accurate single�channel detector that can be used for many different applications. It is designed for integration into multi-parameter systems from which it receives power and delivers a voltage output proportional to the concentration of the fluorophore, particle, or compound of interest."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/turner-designs-inc> ;
+       schema:model """Cyclops-7F""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000722/> ;
+       sosa:hasSubSystem sensmodreg:Cyclops-7F-CDOM , sensmodreg:Cyclops-7F-FDOM , sensmodreg:Cyclops-7F-Chlorophyll_in_vivo_Blue_excitation , sensmodreg:Cyclops-7F-Chlorophyll_in_vivo_Red_excitation , sensmodreg:Cyclops-7F-Fluorescein_Dye , sensmodreg:Cyclops-7F-Oil_-_Crude , sensmodreg:Cyclops-7F-Oil_-_Fine , sensmodreg:Cyclops-7F-Phycocyanin , sensmodreg:Cyclops-7F-Phycoerythrin , sensmodreg:Cyclops-7F-Rhodamine_Dye , sensmodreg:Cyclops-7F-Turbidity ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Stainless steel"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "22.3"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.142"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_charging_current" ;
+         schema:value """> 100""" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MilliA>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 3 ;
+         schema:maxValue 15 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 144.80000000000001 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 600 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/Cyclops-7F.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/Cyclops-7F.jpg> .
+
+sensmodreg:Cyclops-7F-CDOM
+       a sosa:Sensor ;
+       dcterms:identifier "0d2f2f1f-d215-4b8a-b4b2-8153f39c5054" ;
+       rdfs:label """CDOM"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/FVLT/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 1500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:Cyclops-7F-FDOM
+       a sosa:Sensor ;
+       dcterms:identifier "f2493316-476d-4edb-acd8-05a9a9fb44d6" ;
+       rdfs:label """FDOM"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/FVLT/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 3000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:Cyclops-7F-Chlorophyll_in_vivo_Blue_excitation
+       a sosa:Sensor ;
+       dcterms:identifier "f713ba50-7818-4bab-af10-25e937250665" ;
+       rdfs:label """Chlorophyll in vivo (Blue excitation)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CPWC/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.03 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] .
+
+sensmodreg:Cyclops-7F-Chlorophyll_in_vivo_Red_excitation
+       a sosa:Sensor ;
+       dcterms:identifier "349e740b-42b6-477c-9465-084626be421f" ;
+       rdfs:label """Chlorophyll in vivo (Red excitation)"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CPWC/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UGPL/>
+       ] .
+
+sensmodreg:Cyclops-7F-Fluorescein_Dye
+       a sosa:Sensor ;
+       dcterms:identifier "abadad88-3edb-4081-91db-a7eb1a74bca8" ;
+       rdfs:label """Fluorescein Dye"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/WCTR/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:Cyclops-7F-Oil_-_Crude
+       a sosa:Sensor ;
+       dcterms:identifier "f5e269a5-8741-461f-893d-f610490ad04b" ;
+       rdfs:label """Oil - Crude"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/OHWC/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 1500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:Cyclops-7F-Oil_-_Fine
+       a sosa:Sensor ;
+       dcterms:identifier "cfbb777e-89c3-4f0d-b554-e92068372b46" ;
+       rdfs:label """Oil - Fine"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/OHWC/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 20 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPM/>
+       ] .
+
+sensmodreg:Cyclops-7F-Phycocyanin
+       a sosa:Sensor ;
+       dcterms:identifier "80f3c328-b192-4a11-8f22-5adb914040e6" ;
+       rdfs:label """Phycocyanin"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PHYC/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 4500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:Cyclops-7F-Phycoerythrin
+       a sosa:Sensor ;
+       dcterms:identifier "e307fa26-8ed4-4b84-8234-34424cfba435" ;
+       rdfs:label """Phycoerythrin"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/PHYC/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 750 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:Cyclops-7F-Rhodamine_Dye
+       a sosa:Sensor ;
+       dcterms:identifier "0bfdbc36-a4d3-4f70-b2d5-0f2dec28cc65" ;
+       rdfs:label """Rhodamine Dye"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/WCTR/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 1000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.01 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPPB/>
+       ] .
+
+sensmodreg:Cyclops-7F-Turbidity
+       a sosa:Sensor ;
+       dcterms:identifier "e1ff27ab-0685-495b-9f6f-de134451ffc5" ;
+       rdfs:label """Turbidity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/OPBS/> ;
+       sosa:isSubSystemOf sensmodreg:Cyclops-7F ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 1500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value 0.05 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/USTU/>
+       ] .
+

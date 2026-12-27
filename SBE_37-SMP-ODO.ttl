@@ -1,0 +1,236 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:SBE_37-SMP-ODO.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:33:33+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:33:33+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:SBE_37-SMP-ODO
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "f19b00c1-b04b-4a0e-bd59-546ec2b3cf71" ;
+       dcterms:title """SBE 37-SMP-ODO pumped MicroCAT""" ;
+       rdfs:comment """The SBE 37-SMP-ODO pumped MicroCAT is a high-accuracy conductivity and temperature (pressure optional) recorder with Serial interface (RS�232 or RS-485), internal batteries, Memory, integral Pump, and Optical Dissolved Oxygen. The MicroCAT is designed for moorings or other long�duration, fixed-site deployments. Data is recorded in memory and can be output in real-time. Measured data and derived variables (salinity, sound velocity, specific conductivity) are output in engineering units. Memory capacity exceeds 380,000 samples. Battery endurance varies, depending on sampling scheme and deployment temperature and pressure. Sampling every 15 minutes (10 °C, 500 dbar), the MicroCAT can be deployed for almost 9 months (25,000 samples)"""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/sea-bird-electronics-inc> ;
+       schema:model """SBE 37-SMP-ODO""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000722/> ;
+       sosa:hasSubSystem sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Conductivity , sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Temperature , sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Dissolved_oxygen , sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Optical_pressure ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Titanium"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "103"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "607.3"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "4.2"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232 / RS-485"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 138.9 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 20 ;
+         schema:maxValue 7000 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/SBE_37-SMP-ODO.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/SBE_37-SMP-ODO.png> .
+
+sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Conductivity
+       a sosa:Sensor ;
+       dcterms:identifier "102d55a0-8e7f-4f95-b0b8-1b59106993c7" ;
+       rdfs:label """SBE 37-SMP-ODO pumped MicroCAT Conductivity"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CNDC/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_37-SMP-ODO ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2.9999999999999997E-4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 7 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1.0000000000000001E-5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UECA/>
+       ] .
+
+sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Temperature
+       a sosa:Sensor ;
+       dcterms:identifier "0db92e66-4b3b-43ed-b571-33ace78a25ce" ;
+       rdfs:label """SBE 37-SMP-ODO pumped MicroCAT Temperature"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/TEMP/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_37-SMP-ODO ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 2E-3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -5 ;
+         schema:maxValue 45 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1E-4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] .
+
+sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Dissolved_oxygen
+       a sosa:Sensor ;
+       dcterms:identifier "39779bb3-0cc3-4e5c-9819-2a16b0200eed" ;
+       rdfs:label """SBE 37-SMP-ODO pumped MicroCAT Dissolved oxygen"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/DOXY/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_37-SMP-ODO ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGUM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGUM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGUM/>
+       ] .
+
+sensmodreg:SBE_37-SMP-ODO-SBE_37-SMP-ODO_pumped_MicroCAT_Optical_pressure
+       a sosa:Sensor ;
+       dcterms:identifier "9d8474dc-760e-44c2-8c8a-db41653c3406" ;
+       rdfs:label """SBE 37-SMP-ODO pumped MicroCAT Optical pressure"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P09/current/PRES/> ;
+       sosa:isSubSystemOf sensmodreg:SBE_37-SMP-ODO ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 0.1 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 20 ;
+         schema:maxValue 7000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 2E-3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] .
+

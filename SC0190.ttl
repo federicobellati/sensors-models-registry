@@ -1,0 +1,110 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:SC0190.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:37:17+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:37:17+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:SC0190
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "2c2515c5-b776-47ce-a9af-7a805501716d" ;
+       dcterms:title """Hydrophone SC0190""" ;
+       rdfs:comment """The SC0190 is a bulkhead mounting omnidirectional hydrophone, suitable from low to high frequencies (up to 180 kHz bandwidth) and ultra deep applications (up to 3500m) as ambient noise measurements, marine mam�mal detection and monitoring, as well as seismic studies. The SC0190 has a standard 7/16-20 thread and its small dimensions allows to be used in a wide range of applications. If mounted on a metal housing, it is im�portant that the housing is made of the same material, for this reason this model is available in different body materials."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/colmar-srl> ;
+       schema:model """SC0190""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000767/> ;
+       sosa:hasSubSystem sensmodreg:SC0190-Hydrophone_SC0190_sensor ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "Stainless steel AISI 316 / Bronze / Reinforced resin"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "24.2"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "55"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "0.1"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingPressure" ;
+         schema:minValue 0 ;
+         schema:maxValue 3500 ;
+         schema:unitCode <http://qudt.org/vocab/unit/DeciBAR>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/SC0190.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/SC0190.jpg> .
+
+sensmodreg:SC0190-Hydrophone_SC0190_sensor
+       a sosa:Sensor ;
+       dcterms:identifier "4cfa42f1-53a1-4080-a60e-141b90afc6a7" ;
+       rdfs:label """Hydrophone SC0190 sensor"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/NOYS/> ;
+       sosa:isSubSystemOf sensmodreg:SC0190 ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UTHZ/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 5 ;
+         schema:maxValue 180000 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UTHZ/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Sensitivity"@en ;
+         schema:name "sensitivity" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0009/> ;
+         schema:value -250 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UDBL/>
+       ] .
+

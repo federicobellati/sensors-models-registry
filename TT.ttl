@@ -1,0 +1,272 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:TT.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:33:41+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:33:41+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:TT
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "325a369a-71a3-461b-85ad-2d11b2ae40b6" ;
+       dcterms:title """Tree Talker (TT)""" ;
+       rdfs:comment """The TreeTalkers” are tools for the simultaneous measurement of multiple scale eco-physiological parameters and some additional variables relating to tree biological and physiological parameters as well as some microclimatic factors."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/nature-40> ;
+       schema:model """TT""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000699/> ;
+       sosa:hasSubSystem sensmodreg:TT-Tree_Talker_Spectral_response , sensmodreg:TT-Tree_Talker_Air_temperature , sensmodreg:TT-Tree_Talker_Air_Relative_Humidity , sensmodreg:TT-Tree_Talker_Radial_Growth , sensmodreg:TT-Tree_Talker_Sap_Flow , sensmodreg:TT-Tree_Talker_Accelerometer ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage_type" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0010/> ;
+         schema:value """txt file"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> ;
+         schema:value "16" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MegaBYTE>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """NB-IoT, LoRaWAN"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "operatingTemperature" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0014/> ;
+         schema:minValue -40 ;
+         schema:maxValue 80 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/TT.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/TT.jpg> .
+
+sensmodreg:TT-Tree_Talker_Spectral_response
+       a sosa:Sensor ;
+       dcterms:identifier "0fd73292-a714-4eb0-a006-ee8292037385" ;
+       rdfs:label """Tree Talker Spectral response"""@en ;
+       rdfs:comment """The spectral sensor of TT"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P07/current/CFSN0212> ;
+       sosa:isSubSystemOf sensmodreg:TT ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 410 ;
+         schema:maxValue 940 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 3600 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:TT-Tree_Talker_Air_temperature
+       a sosa:Sensor ;
+       dcterms:identifier "6b94fdfb-14e7-44e3-9cb3-18269e123e4a" ;
+       rdfs:label """Tree Talker Air temperature"""@en ;
+       rdfs:comment """The air temperature sensor of TT"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CDTA/> ;
+       sosa:isSubSystemOf sensmodreg:TT ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue -10 ;
+         schema:maxValue +85 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Precision"@en ;
+         schema:name "precision" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0005/> ;
+         schema:value 0.2 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPAA/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 3600 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:TT-Tree_Talker_Air_Relative_Humidity
+       a sosa:Sensor ;
+       dcterms:identifier "8e398bd1-453b-4830-90b4-e9d5de86255c" ;
+       rdfs:label """Tree Talker Air Relative Humidity"""@en ;
+       rdfs:comment """The air relative humidity sensor of TT"""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P02/current/CHUM/> ;
+       sosa:isSubSystemOf sensmodreg:TT ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Precision"@en ;
+         schema:name "precision" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0005/> ;
+         schema:value 3 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UPCT/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 3600 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:TT-Tree_Talker_Radial_Growth
+       a sosa:Sensor ;
+       dcterms:identifier "14ceecee-9c53-4e23-82f7-a1e065aa6064" ;
+       rdfs:label """Tree Talker Radial Growth"""@en ;
+       rdfs:comment """The Radial Grouth sensor of TT to measure the tree growth"""@en ;
+       sosa:isSubSystemOf sensmodreg:TT ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULCM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Accuracy"@en ;
+         schema:name "accuracy" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0001/> ;
+         schema:value 4 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMIC/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Measurement range"@en ;
+         schema:name "measurement range" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0006/> ;
+         schema:minValue 0 ;
+         schema:maxValue 35 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/ULCM/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 0.48799999999999999 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UMIC/>
+       ] ,
+       [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 3600 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:TT-Tree_Talker_Sap_Flow
+       a sosa:Sensor ;
+       dcterms:identifier "b3b98e7c-0080-4378-8d27-9e0fb0a1abcb" ;
+       rdfs:label """Tree Talker Sap Flow"""@en ;
+       rdfs:comment """The Sap Flow sensor of TT to measure the flux tree sap"""@en ;
+       sosa:isSubSystemOf sensmodreg:TT ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGPH/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 3600 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+
+sensmodreg:TT-Tree_Talker_Accelerometer
+       a sosa:Sensor ;
+       dcterms:identifier "4028a1ee-6f89-4ad6-ae30-7c30a20d2bcd" ;
+       rdfs:label """Tree Talker Accelerometer"""@en ;
+       rdfs:comment """The Accellerometer sensor of TT to measure trunk movements caused by the wind"""@en ;
+       sosa:isSubSystemOf sensmodreg:TT ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/MPS2/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Minimum reporting interval"@en ;
+         schema:name "minimum_reporting_interval" ;
+         schema:value 3600 ;
+         schema:unitCode <http://qudt.org/vocab/unit/SEC>
+       ] .
+

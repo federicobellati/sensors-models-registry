@@ -1,0 +1,97 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:GC_MSD.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:37:15+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:37:15+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:GC_MSD
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "54db7aa3-b4fd-4a5a-9d1f-29438d9d47b2" ;
+       dcterms:title """GC/MSD Agilent serie 5975C TAD""" ;
+       rdfs:comment """The Agilent 5975C Series TAD system offers the high performance of gas chromatography coupled with mass spectrometry and maximum flexibility thanks to numerous options. The mass spectrometer can be paired with the high-performance Agilent 7890A GC or the compact Agilent 6850 GC. The Agilent 7693 liquid autosampler and other GC samplers are available."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/agilent-technologies> ;
+       schema:model """GC/MSD""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000200/> ;
+       sosa:hasSubSystem sensmodreg:GC_MSD-Agilent_GC_MS_5975C_-_Mass_Spectrometers , sensmodreg:GC_MSD-Agilent_GC_MS_5975C_-_Gas_Chromatographs ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "560"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "500"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "96"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 880 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/GC_MSD.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/GC_MSD.jpg> .
+
+sensmodreg:GC_MSD-Agilent_GC_MS_5975C_-_Mass_Spectrometers
+       a sosa:Sensor ;
+       dcterms:identifier "26791338-6b2a-4639-bf67-bb43cb813e2d" ;
+       rdfs:label """Agilent GC/MS 5975C - Mass Spectrometers"""@en ;
+       sosa:isSubSystemOf sensmodreg:GC_MSD ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UCNT/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+
+sensmodreg:GC_MSD-Agilent_GC_MS_5975C_-_Gas_Chromatographs
+       a sosa:Sensor ;
+       dcterms:identifier "141e6491-427d-4d04-901c-ec01022894cd" ;
+       rdfs:label """Agilent GC/MS 5975C - Gas Chromatographs"""@en ;
+       sosa:isSubSystemOf sensmodreg:GC_MSD ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UUUU/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] .
+

@@ -1,0 +1,207 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix sapsens: <https://w3id.org/cnr-ismar/sap/sensor/1.0.0/> .
+@prefix sensmodreg: <https://w3id.org/cnr-ismar/sensors-models-registry/> .
+
+sensmodreg:NoX.ttl a owl:Ontology ;
+    dcterms:accessRights <http://publications.europa.eu/resource/authority/access-right/PUBLIC> ;
+    dcterms:conformsTo sapsens: ;
+    dcterms:created "2026-12-26T17:32:11+00:00"^^xsd:dateTime ;
+    dcterms:creator <https://orcid.org/0000-0002-7997-219X> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-26T17:32:11+00:00"^^xsd:dateTime ;
+    dcterms:publisher [ a prov:Agent , prov:Organization , foaf:Organization ;
+            owl:sameAs <https://ror.org/02hdf6119> ;
+            foaf:name """Istituto di Scienze Marine del Consiglio Nazionale delle Ricerche""" ] ;
+    dcat:contactPoint [ a vcard:Individual ;
+            vcard:fn """Alessandro Oggioni""" ;
+            vcard:hasEmail <mailto:alessandro.oggioni@cnr.it> ] ;
+    dcterms:rights """The licence (dcterms:license) applies to this metadata record only; it does not cover the physical instrument."""@en ;
+    rdfs:seeAlso sapsens:profile.ttl ;
+    owl:imports <https://w3id.org/cnr-ismar/ontology/sensorDescriptionMapping/1.0.0/> ;
+    dcat:version "1.0.0" .
+
+sensmodreg:NoX
+       a sosa:System , schema:ProductModel , prov:Entity ;
+       dcterms:identifier "1ac9a2d4-674e-427b-b5d8-1e80aaf3148f" ;
+       dcterms:title """NoX""" ;
+       rdfs:comment """The NoX system is an automatic field spectrometer that can measure incoming and reflected radiance in the visible to extended near infrared region (350–1650 nm). It has two separate spectroradiometers, each with a dual-channel system: an upward channel for collecting solar irradiance (180° field of view (FOV) cosine receptor) and a downward channel for collecting surface target reflected radiance (25° FOV). The system has low power consumption (max. 100 W) and is housed in a rugged case suitable for installation in harsh environments, from the poles to the equator."""@en ;
+       schema:manufacturer <https://w3id.org/cnr-ismar/manufacturers-registry/jb-hyperspectral-devices-gmbh> ;
+       schema:model """NoX""" ;
+       dcterms:type <http://vocab.nerc.ac.uk/collection/P10/current/GI000007/> ;
+       sosa:hasSubSystem sensmodreg:NoX-NoX-FULL_upward , sensmodreg:NoX-NoX-FULL_downward , sensmodreg:NoX-NoX-NIR_upward , sensmodreg:NoX-NoX-NIR_downward ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:propertyID
+             <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0005/> ;
+         schema:name "Housing material"@en ;
+         schema:value "waterproof 1510 Pelicase"@en
+       ] ;
+       schema:width [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0004/> ;
+         schema:value "300"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:height [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0003/> ;
+         schema:value "200"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       schema:weight [
+         a schema:QuantitativeValue ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0001/> ;
+         schema:value "15"^^xsd:decimal ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/KGXX/>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "deviceType" ;
+         schema:value "physical"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "electricalCurrentType" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0009/> ;
+         schema:value "DC"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "inputPowerRange" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0008/> ;
+         schema:minValue 20 ;
+         schema:maxValue 100 ;
+         schema:unitCode <http://qudt.org/vocab/unit/W>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "battery_output" ;
+         schema:minValue 10 ;
+         schema:maxValue 14 ;
+         schema:unitCode <http://qudt.org/vocab/unit/V>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "data_storage" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0006/> ;
+         schema:value "64000" ;
+         schema:unitCode <http://qudt.org/vocab/unit/MegaBYTE>
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "outputDataFormat" ;
+         schema:value "csv"
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "transmission_mode" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0007/> ;
+         schema:value """RS-232, SDI-12"""
+       ] ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "length" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W05/current/CHAR0002/> ;
+         schema:value 500 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXMM/>
+       ] ;
+       dcterms:references <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/pdf/NoX.pdf> ;
+       schema:image <https://w3id.org/cnr-ismar/assets/public_assets/sensmod/images/NoX.png> .
+
+sensmodreg:NoX-NoX-FULL_upward
+       a sosa:Sensor ;
+       dcterms:identifier "f7cf5e24-4d65-4e41-9f53-b3fbe0564b60" ;
+       rdfs:label """NoX-FULL upward"""@en ;
+       rdfs:comment """The visible to near infrared spectroradiometer (resolution: 1.5 nm, range: 350-1000 nm) with a dual-channel system: an upward channel for collecting solar irradiance (180° field of view (FOV) cosine receptor)."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P07/current/YI375G77> ;
+       sosa:isSubSystemOf sensmodreg:NoX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:NoX-NoX-FULL_downward
+       a sosa:Sensor ;
+       dcterms:identifier "101952e7-5e3d-4a7f-8b81-6789d92f45e3" ;
+       rdfs:label """NoX-FULL downward"""@en ;
+       rdfs:comment """The visible to near infrared spectroradiometer (resolution: 1.5 nm, range: 350-1000 nm) with a dual-channel system: a downward channel for collecting surface target reflected radiance (25° FOV)."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P07/current/0F95XPEG> ;
+       sosa:isSubSystemOf sensmodreg:NoX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 1.5 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:NoX-NoX-NIR_upward
+       a sosa:Sensor ;
+       dcterms:identifier "ca6f0551-5cca-4275-a943-a7cbb95c2f69" ;
+       rdfs:label """NoX-NIR upward"""@en ;
+       rdfs:comment """The extended near infrared spectroradiometer (resolution: 10 nm, range: 950 -1650 nm) with a dual-channel system: an upward channel for collecting solar irradiance (180° field of view (FOV) cosine receptor)."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P07/current/YI375G77> ;
+       sosa:isSubSystemOf sensmodreg:NoX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
+sensmodreg:NoX-NoX-NIR_downward
+       a sosa:Sensor ;
+       dcterms:identifier "d84b935c-451f-4023-95f6-4902c7488d05" ;
+       rdfs:label """NoX-NIR downward"""@en ;
+       rdfs:comment """The extended near infrared spectroradiometer (resolution: 10 nm, range: 950 -1650 nm) with a dual-channel system: a downward channel for collecting surface target reflected radiance (25° FOV)."""@en ;
+       sosa:observes <http://vocab.nerc.ac.uk/collection/P07/current/0F95XPEG> ;
+       sosa:isSubSystemOf sensmodreg:NoX ;
+       schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/> ;
+       schema:additionalProperty [
+         a schema:PropertyValue ;
+         schema:name "observationType" ;
+         schema:value <http://www.opengis.net/def/observationType/OGC-OM/2.0/OM_Measurement>
+       ] ;
+       sosa:hasProperty [
+         a schema:PropertyValue , sosa:Property ;
+         rdfs:label "Resolution"@en ;
+         schema:name "resolution" ;
+         schema:propertyID <http://vocab.nerc.ac.uk/collection/W04/current/CAPB0007/> ;
+         schema:value 10 ;
+         schema:unitCode <http://vocab.nerc.ac.uk/collection/P06/current/UXNM/>
+       ] .
+
